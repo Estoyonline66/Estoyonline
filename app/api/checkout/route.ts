@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getCourseMap } from "./text";
+import { isLessonType, lessonLabels } from "@/lib/lesson-types";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
   apiVersion: "2023-10-16",
@@ -9,6 +10,11 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
 export async function POST(req: NextRequest) {
   try {
     const { studentNames, courseKey, locale, lessonType } = await req.json();
+
+    if (lessonType != null && !isLessonType(lessonType)) {
+      return NextResponse.json({ error: "Invalid lesson type" }, { status: 400 });
+    }
+    const selectedLessonType = isLessonType(lessonType) ? lessonType : null;
 
     console.log("📩 Received courseKey:", courseKey, "LessonType:", lessonType);
     
@@ -35,9 +41,9 @@ export async function POST(req: NextRequest) {
           price_data: {
             currency: course.currency,
             product_data: {
-              name: lessonType
+              name: selectedLessonType
                 ? `${course.name} (${
-                    lessonType === "spanish" ? "İspanyolca" : "İngilizce"
+                    lessonLabels[selectedLessonType].payment
                   })`
                 : course.name,
             },
