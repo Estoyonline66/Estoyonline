@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import type { PriceProps } from "@/lib/display-prices";
 import ExtraSpanish from "@/components/TablesCell/ExtraSpanish";
 import OnlineSpanishOne from "@/components/TablesCell/OnlineSpanishOne";
 import OnlineSpanishTwo from "@/components/TablesCell/OnlineSpanishTwo";
@@ -16,7 +17,7 @@ interface PriceData {
   }[];
 }
 
-export default function Page() {
+export default function Page({ prices }: PriceProps) {
   const { t } = useTranslation();
   // fetch price data from translation file
   const Data: PriceData = t("price");
@@ -33,9 +34,9 @@ export default function Page() {
         <span className="fixed pointer-events-none w-fit max-w-[20vw] -right-0 top-10 sm:h-screen block -z-10 overflow-x-hidden">
           <DoubleRight className="h-full relative left-5" />
         </span>
-        <OnlineSpanishOne />
-        <ExtraSpanish />
-        <OnlineSpanishTwo />
+        <OnlineSpanishOne prices={prices} />
+        <ExtraSpanish prices={prices} />
+        <OnlineSpanishTwo prices={prices} />
 
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-2 md:gap-4 lg:gap-5 px-3 md:px-10 lg:px-[10rem]">
           {Data?.cards?.map((card, index) => (

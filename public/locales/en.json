@@ -479,8 +479,8 @@
         { "course": "A1.1 beginner level (evening - intensive)", "duration": "40 hours - 2 mo", "price": "240 EUR" },
         { "course": "A1.1 beginner level (morning - standard)", "duration": "40 hours - 4 mo", "price": "200 EUR" },
         { "course": "A1.1 beginner level (morning - intensive)", "duration": "40 hours - 2 mo", "price": "200 EUR" },
-        { "course": "A1.2 / Intermed. / Adv. levels", "duration": "30 hours - 3 mo", "price": "190 EUR" },
-        { "course": "Complementary courses", "duration": "16 hours - 2 mo", "price": "120 EUR" }
+        { "course": "A1.2 / Intermed. / Adv. levels", "duration": "30 hours - 3 mo", "priceKey": "Upper_level_courses_ext_R82e" },
+        { "course": "Complementary courses", "duration": "16 hours - 2 mo", "priceKey": "Complementary_course_ext_v7Qe" }
         
       ],
       "onlineSpanishTwoTable": [

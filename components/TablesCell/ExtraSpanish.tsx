@@ -3,12 +3,7 @@ import React from "react";
 import Table, { Column } from "../ui/table/Table";
 import { useTranslation } from "@/contexts/TranslationProvider";
 
-// Define the structure for the data
-interface CourseData {
-  course: string;
-  duration: string;
-  price: number;
-}
+import { priceRows, type CourseData, type PriceProps } from "@/lib/display-prices";
 
 // Define expected type structure for the `price` translation data
 interface PriceData {
@@ -21,8 +16,8 @@ interface PriceData {
   };
 }
 
-const ExtraSpanish = () => {
-    const { t } = useTranslation();
+const ExtraSpanish = ({ prices }: PriceProps) => {
+    const { t, language } = useTranslation();
     // fetch price data from translation file
     const Data: PriceData = t("price");
 
@@ -46,7 +41,7 @@ const ExtraSpanish = () => {
   return (
     <div className="p-3 md:p-6">
       {/* <h1 className="text-xl font-bold mb-4">{Data?.title2}</h1> */}
-      <Table columns={extraSpanishColumns} data={extraSpanishTable} />
+      <Table columns={extraSpanishColumns} data={priceRows(extraSpanishTable, prices, language)} />
     </div>
   );
 };

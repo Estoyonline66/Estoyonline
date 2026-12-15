@@ -493,30 +493,30 @@
     },
     "courses": {
       "onlineSpanishOneTable": [
-        { "course": "A1.1 başlangıç seviyesi (akşam - standart)", "duration": "40 saat - 4 ay", "price": "9.200 TL (toplam)" },
-        { "course": "A1.1 başlangıç seviyesi (akşam - yoğun)", "duration": "40 saat - 2 ay", "price": "9.200 TL (toplam)" },
-        { "course": "A1.1 başlangıç seviyesi (sabah - standart)", "duration": "40 saat - 4 ay", "price": "7.600 TL (toplam)" },
-        { "course": "A1.1 başlangıç seviyesi (sabah - yoğun)", "duration": "40 saat - 2 ay", "price": "7.600 TL (toplam)" },
-        { "course": "A1.2 / Orta / Üst seviyeler", "duration": "30 saat - 3 ay", "price": "7.100 TL (toplam)" },
-        { "course": "Tamamlayıcı kurslar", "duration": "16 saat - 2 ay ", "price": "3.800 TL (toplam)" },
-        { "course": "Çocuklar tüm seviyeler (Max 6 çocuk)", "duration": "24 saat - 4 ay", "price": "9.100 TL (toplam)" }
+        { "course": "A1.1 başlangıç seviyesi (akşam - standart)", "duration": "40 saat - 4 ay", "priceKey": "A1.1_başlangıç_kursu_Türkiye_ab1X" },
+        { "course": "A1.1 başlangıç seviyesi (akşam - yoğun)", "duration": "40 saat - 2 ay", "priceKey": "A1.1_başlangıç_kursu_Türkiye_ab1X" },
+        { "course": "A1.1 başlangıç seviyesi (sabah - standart)", "duration": "40 saat - 4 ay", "priceKey": "A1.1_sabah_Türkiye_Xy7p" },
+        { "course": "A1.1 başlangıç seviyesi (sabah - yoğun)", "duration": "40 saat - 2 ay", "priceKey": "A1.1_sabah_Türkiye_Xy7p" },
+        { "course": "A1.2 / Orta / Üst seviyeler", "duration": "30 saat - 3 ay", "priceKey": "Üst_seviyeler_Türkiye_T6mQ" },
+        { "course": "Tamamlayıcı kurslar", "duration": "16 saat - 2 ay ", "priceKey": "Tamamlayıcı_kurs_Türkiye_w2Np" },
+        { "course": "Çocuklar tüm seviyeler (Max 6 çocuk)", "duration": "24 saat - 4 ay", "priceKey": "Çocuk_başlangıç_kursu_Türkiye_Ck1T" }
       ],
       "onlineSpanishTwoTable": [
-          { "course": "Özel ders - 1 öğrenci", "duration": "1 saat", "price": "22 EUR (kişi başı)" },
-          { "course": "Özel ders - 2 öğrenci", "duration": "1 saat", "price": "15 EUR (kişi başı)" },
-          { "course": "Özel ders - 3 öğrenci", "duration": "1 saat", "price": "12 EUR (kişi başı)" },
-          { "course": "Özel ders - 4 öğrenci", "duration": "1 saat", "price": "10 EUR (kişi başı)" },
-          { "course": "Özel ders - 5 öğrenci", "duration": "1 saat", "price": "9 EUR (kişi başı)" },
+          { "course": "Özel ders - 1 öğrenci", "duration": "1 saat", "students": 1, "tenLessons": "10_derslik_özel_ders_paketi_Az1R", "fiveLessons": "5_derslik_özel_ders_paketi_Nm8t" },
+          { "course": "Özel ders - 2 öğrenci", "duration": "1 saat", "students": 2, "tenLessons": "10_derslik_2_kişilik_grup_A1b2", "fiveLessons": "5_derslik_2_kişilik_özel_ders_paketi_Zx9L" },
+          { "course": "Özel ders - 3 öğrenci", "duration": "1 saat", "students": 3, "tenLessons": "10_derslik_3_kişilik_grup_C3d4", "fiveLessons": "5_derslik_3_kişilik_grup_E5f6" },
+          { "course": "Özel ders - 4 öğrenci", "duration": "1 saat", "students": 4, "tenLessons": "10_derslik_4_kişilik_grup_G7h8", "fiveLessons": "5_derslik_4_kişilik_grup_I9j0" },
+          { "course": "Özel ders - 5 öğrenci", "duration": "1 saat", "students": 5, "tenLessons": "10_derslik_5_kişilik_grup_Lm3N", "fiveLessons": "5_derslik_5_kişilik_özel_ders_paketi_Yr2P" },
           { "course": "Özel ders - 6 öğrenci", "duration": "1 saat", "price": "8 EUR (kişi başı)" }
          ],
       "extraSpanishTable": [
-        { "course": "A1.1 başlangıç seviyesi (akşam - standart)", "duration": "40 saat - 4 ay", "price": "190 EUR (toplam)" },
-        { "course": "A1.1 başlangıç seviyesi (akşam - yoğun)", "duration": "40 saat - 2 ay", "price": "190 EUR (toplam)" },
-        { "course": "A1.1 başlangıç seviyesi (sabah - standart)", "duration": "40 saat - 4 ay", "price": "160 EUR (toplam)" },
-        { "course": "A1.1 başlangıç seviyesi (sabah - yoğun)", "duration": "40 saat - 2 ay", "price": "160 EUR (toplam)" },
-        { "course": "A1.2 / Orta / Üst seviyeler", "duration": "30 saat - 3 ay", "price": "145 EUR (toplam)" },
-        { "course": "Tamamlayıcı kurslar", "duration": "16 saat - 2 ay ", "price": "90 EUR (toplam)" },
-        { "course": "Çocuklar tüm seviyeler (Max 6 çocuk)", "duration": "24 saat - 4 ay", "price": "185 EUR (toplam)" }
+        { "course": "A1.1 başlangıç seviyesi (akşam - standart)", "duration": "40 saat - 4 ay", "priceKey": "A1.1_başlangıç_kursu_Yurtdışı_q9Z2" },
+        { "course": "A1.1 başlangıç seviyesi (akşam - yoğun)", "duration": "40 saat - 2 ay", "priceKey": "A1.1_başlangıç_kursu_Yurtdışı_q9Z2" },
+        { "course": "A1.1 başlangıç seviyesi (sabah - standart)", "duration": "40 saat - 4 ay", "priceKey": "A1.1_sabah_Yurtdışı_N4k8" },
+        { "course": "A1.1 başlangıç seviyesi (sabah - yoğun)", "duration": "40 saat - 2 ay", "priceKey": "A1.1_sabah_Yurtdışı_N4k8" },
+        { "course": "A1.2 / Orta / Üst seviyeler", "duration": "30 saat - 3 ay", "priceKey": "Üst_seviyeler_Yurtdışı_J8d4" },
+        { "course": "Tamamlayıcı kurslar", "duration": "16 saat - 2 ay ", "priceKey": "Tamamlayıcı_kurs_Yurtdışı_Lp5k" },
+        { "course": "Çocuklar tüm seviyeler (Max 6 çocuk)", "duration": "24 saat - 4 ay", "priceKey": "Çocuk_başlangıç_kursu_Yurtdışı_Ck1Y" }
       
       ]
     },

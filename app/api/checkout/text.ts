@@ -1,6 +1,6 @@
 export interface CourseInfo {
   name: string;
-  amount: number; // kuruş/cent cinsinden
+  amount: number; // ana para birimi (TL, EUR)
   currency: string;
 }
 
@@ -50,7 +50,7 @@ export const courseMap: Record<string, CourseInfo> = {
 
 export const PRICES_BLOB_URL = "https://iwvrsly8ro5bi96g.public.blob.vercel-storage.com/checkout/prices.json";
 
-export async function getCourseMap(): Promise<Record<string, CourseInfo>> {
+export async function getPublishedPrices(): Promise<Record<string, CourseInfo>> {
   try {
     const res = await fetch(`${PRICES_BLOB_URL}?_ts=${Date.now()}`, { 
       cache: "no-store",
@@ -58,13 +58,14 @@ export async function getCourseMap(): Promise<Record<string, CourseInfo>> {
     });
     if (res.ok) {
       const data = await res.json();
-      return {
-        ...courseMap,
-        ...data,
-      };
+      return data ?? {};
     }
   } catch (error) {
-    console.warn("⚠️ Failed to fetch prices from Blob, using fallback:", error);
+    console.warn("⚠️ Failed to fetch prices from Blob, prices unavailable:", error);
   }
-  return courseMap;
+  return {};
+}
+
+export async function getCourseMap(): Promise<Record<string, CourseInfo>> {
+  return { ...courseMap, ...await getPublishedPrices() };
 }
