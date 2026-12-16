@@ -40,6 +40,10 @@ export default function Footer() {
                               )}>{link}</TranslatedLink>)
             }
           </nav>
+          <div className="flex flex-wrap justify-center gap-5 px-4 text-center underline underline-offset-4">
+            <TranslatedLink href="/freecourse">{language === "tr" ? "Ücretsiz İspanyolca mini kursu" : "Free Spanish mini course"}</TranslatedLink>
+            {language === "en" && <TranslatedLink href="/free-lesson">Free Spanish trial lesson</TranslatedLink>}
+          </div>
 
             <a href={Data.instagramlink}>
             <Button variant="ghost">

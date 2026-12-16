@@ -10,8 +10,9 @@ export function generateMetadata(props: LocalePageProps) {
 
 export default async function Page(props: LocalePageProps) {
   const locale = await getPageLocale(props);
+  const prices = await getPublishedPrices();
   return <>
-    <PageStructuredData locale={locale} route="/price" />
-    <PageContent prices={await getPublishedPrices()} />
+    <PageStructuredData locale={locale} route="/price" prices={prices} />
+    <PageContent prices={prices} />
   </>;
 }

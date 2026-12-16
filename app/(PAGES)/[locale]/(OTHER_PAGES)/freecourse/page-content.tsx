@@ -12,12 +12,13 @@ import { useTranslation } from "@/contexts/TranslationProvider";
 import { useIsMobile } from "@/lib/hooks/useMobile";
 import { ContactData } from "@/types/PropTypes";
 import clsx from "clsx";
-import Image from "next/image";
+
 
 export default function Freecourse() {
   const sm = useIsMobile(640);
-  const { t } = useTranslation();
-  const Data: ContactData = t("freecourse");
+  const { t, language } = useTranslation();
+  const Data: ContactData = t("contact");
+  const tr = language === "tr";
 
   return (
     <>
@@ -31,37 +32,13 @@ export default function Freecourse() {
             }}
           />
         }
-        text={Data.PageTitle}
+        text={tr ? "Ücretsiz İspanyolca mini kursu" : "Free Spanish mini course"}
       />
 
-      {/* Yeni Görsel ve Metin */}
-      <section className="w-full px-4 py-10 flex flex-col items-center bg-white">
-        <Image
-          src="/freeclass.jpeg"
-          alt="Free Online Spanish Course"
-          width={768}
-          height={768}
-          className="w-full max-w-3xl rounded-xl shadow-lg"
-        />
-        <div className="mt-6 text-center max-w-2xl">
-          <h1 className="text-xl font-semibold mb-4">
-            Free Online Spanish Course
-          </h1>
-           <p className="mb-2">
-            Next week, we’re starting a free mini course made up of 4 classes.
-            It will take place on Wednesdays and Saturdays from 6:30 pm to 7:30 pm
-          </p>
-          <p className="mb-2">
-            This mini course is designed for beginner students who want to start learning Spanish.
-          </p>
-          <p className="mb-2">
-            If you’d like to sign up, simply send us a message on the school’s WhatsApp and we’ll send you the Zoom link along with the materials for each class.
-          </p>
-          <p className="font-semibold mt-4">
-            Don’t miss out on this great opportunity!
-    
-          </p>
-        </div>
+      <section className="mx-auto max-w-2xl px-4 py-10 text-center space-y-4">
+        <h2 className="text-xl font-semibold">{tr ? "Yeni başlayanlar için dört canlı ders" : "Four live lessons for beginners"}</h2>
+        <p>{tr ? "İspanyolcaya sıfırdan başlıyorsanız dört derslik ücretsiz mini kursumuza Zoom üzerinden katılabilirsiniz." : "If you’re starting Spanish from scratch, join our free four-class mini course on Zoom."}</p>
+        <p>{tr ? "Bir sonraki grubun tarihlerini ve kontenjanını WhatsApp üzerinden sorun. Kayıt sonrasında Zoom bağlantısını ve ders materyallerini sizinle paylaşacağız." : "Ask us on WhatsApp about dates and places in the next group. Once you register, we’ll send you the Zoom link and lesson materials."}</p>
       </section>
 
       <section className="w-full mt-10 bg-white isolate relative grid grid-cols-1 sm:grid-cols-2 items-center justify-center overflow-hidden">

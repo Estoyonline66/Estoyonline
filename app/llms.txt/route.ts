@@ -16,6 +16,8 @@ export function GET() {
     "The linked HTML pages are the authoritative source for current course descriptions, schedules, fees and teacher profiles. Their text is rendered on the server and can be read without JavaScript. Schedules and fees may change; use the current linked page.", "",
     "Güncel kurs açıklamaları, takvim, ücretler ve öğretmen bilgileri için bağlantılı HTML sayfalarını kullanın. Sayfa metinleri JavaScript gerektirmeden okunabilir. Takvim ve ücretler değişebilir; güncel bağlantılı sayfayı esas alın.", "",
     ...sections.flatMap((section) => [section, ""]),
+    "## English trial lesson", "",
+    `- [Free Spanish trial lesson](${siteUrl}/en/free-lesson): Ask the school about the next date.`, "",
     `## Sitemap\n\n- [Bilingual sitemap](${siteUrl}/sitemap.xml)`, "",
   ].join("\n");
   return new Response(body, {

@@ -10,7 +10,7 @@ const routes = ["", "/courses", "/teachers", "/videos", "/price", "/contact", "/
 const normalize = (value) => value.replace(/\s+/g, " ").trim();
 
 function inspect(html) {
-  const result = { title: [], meta: [], links: [], scripts: [], headings: [], images: [], text: [], lang: undefined };
+  const result = { anchors: [], title: [], meta: [], links: [], scripts: [], headings: [], images: [], text: [], lang: undefined };
   function text(node) {
     if (node.nodeName === "#text") return node.value;
     if (["script", "style", "head"].includes(node.tagName)) return "";
@@ -18,6 +18,7 @@ function inspect(html) {
   }
   function walk(node) {
     const attrs = Object.fromEntries((node.attrs || []).map(({ name, value }) => [name, value]));
+    if (node.tagName === "a") result.anchors.push(attrs.href);
     if (node.tagName === "html") result.lang = attrs.lang;
     if (node.tagName === "title") result.title.push(text(node));
     if (node.tagName === "h1") result.headings.push(normalize(text(node)));
@@ -66,6 +67,9 @@ for (const locale of ["en", "tr"]) {
     assert.equal(graph.find((item) => item["@id"] === `${origin}${path}#webpage`)?.inLanguage, locale);
     const includes = (value) => assert.ok(page.text.includes(normalize(value)), `${path}: missing body text: ${value.slice(0, 90)}`);
     for (const label of Object.keys(data.navbar.links)) includes(label);
+    assert.ok(page.anchors.includes("/" + locale + "/freecourse"));
+    if (locale === "en") assert.ok(page.anchors.includes("/en/free-lesson"));
+    if (route) assert.ok(graph.some(item => item["@type"] === "BreadcrumbList"));
     if (!route) {
       const description = page.meta.find((meta) => meta.name === "description").content;
       assert.ok(description.length >= 120 && description.length <= 160, `${path}: concise homepage search description`);
@@ -84,12 +88,18 @@ for (const locale of ["en", "tr"]) {
     if (route === "/teachers") for (const teacher of data.teachers.teacher) { includes(teacher.name); includes(teacher.about); }
     if (route === "/videos") for (const video of data.videos.videos) { includes(video.title); includes(video.description); }
     if (route === "/price") {
+      const offers = graph.find(item => item.mainEntity)?.mainEntity.itemListElement;
+      assert.ok(offers?.length);
+      for (const offer of offers) {
+        assert.ok(Number.isFinite(offer.price));
+        includes(new Intl.NumberFormat(locale === "tr" ? "tr-TR" : "en-US").format(offer.price) + " " + (locale === "tr" && offer.priceCurrency === "TRY" ? "TL" : offer.priceCurrency));
+      }
       for (const rows of Object.values(data.price.courses)) {
-        for (const row of rows) for (const value of Object.values(row)) if (typeof value === "string" && value) includes(value);
+        for (const row of rows) for (const value of [row.course, row.duration, row.price]) if (typeof value === "string" && value) includes(value);
       }
     }
     if (route === "/contact") { includes(data.contact.contactDescription); includes(data.contact.officeAddressDescription); }
-    if (route === "/freecourse") includes("Free Online Spanish Course");
+    if (route === "/freecourse") includes(locale === "tr" ? "Ücretsiz İspanyolca mini kursu" : "Free Spanish mini course");
     console.log(`PASS ${path}: language, metadata, links, JSON-LD and HTML content`);
   }
 }
@@ -97,7 +107,8 @@ for (const locale of ["en", "tr"]) {
 const sitemapResponse = await request("/sitemap.xml");
 assert.equal(sitemapResponse.status, 200);
 const sitemap = await sitemapResponse.text();
-assert.equal((sitemap.match(/<loc>/g) || []).length, 14);
+assert.equal((sitemap.match(/<loc>/g) || []).length, 15);
+assert.ok(sitemap.includes("<loc>" + origin + "/en/free-lesson</loc>"));
 for (const locale of ["en", "tr"]) for (const route of routes) assert.ok(sitemap.includes(`<loc>${origin}/${locale}${route}</loc>`));
 assert.doesNotMatch(sitemap, /payment|_res|studio|Organizarcourses|lastmod/);
 assert.equal((sitemap.match(/hreflang="tr"/g) || []).length, 14);
@@ -114,6 +125,13 @@ const llms = await request("/llms.txt");
 assert.equal(llms.status, 200);
 assert.match(llms.headers.get("content-type"), /text\/plain.*charset=utf-8/);
 const guide = await llms.text();
+for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) assert.ok(guide.includes(url));
+const trial = await request("/en/free-lesson");
+assert.equal(trial.status, 200);
+const lesson = inspect(await trial.text());
+assert.equal(lesson.headings.length, 1);
+assert.ok(lesson.links.some(link => link.rel === "canonical" && link.href === origin + "/en/free-lesson"));
+assert.doesNotMatch(lesson.text, /16 October/);
 assert.ok(guide.includes("## Türkçe") && guide.includes("## English"));
 console.log("PASS robots.txt and bilingual llms.txt");
 
@@ -124,16 +142,23 @@ for (const path of ["/en/payment", "/tr/payment", "/tr/Organizarcourses342X", "/
   if (path.includes("does-not-exist") || path.startsWith("/fr")) assert.equal(response.status, 404);
   assert.ok(page.meta.some((meta) => meta.name === "robots" && meta.content.includes("noindex")), `${path}: noindex`);
 }
-for (const cookie of ["", "language=tr", "language=invalid"]) {
-  const response = await request("/?g=1", cookie ? { Cookie: cookie } : {});
-  assert.equal(response.status, 307);
-  assert.equal(new URL(response.headers.get("location")).pathname, cookie === "language=tr" ? "/tr" : "/en");
-  assert.equal(new URL(response.headers.get("location")).search, "?g=1");
+for (const language of ["en", "tr"]) {
+  const response = await request("/?g=1", { "Accept-Language": language });
+  assert.equal(response.status, 302);
+  const target = new URL(response.headers.get("location"));
+  if (language === "tr" || base !== origin) assert.equal(target.pathname, "/" + language);
+  else assert.match(target.pathname, /^\/(en|tr)$/);
+  assert.equal(target.search, "");
 }
 console.log("PASS private/invalid routes and locale redirects");
 
+for (const [from, to] of Object.entries({ "/kurslar-1": "/tr/courses", "/online-ispanyolca": "/tr", "/fi%CC%87yatlar-1": "/tr/price", "/fiyatlar-1": "/tr/price" })) {
+  const redirect = await request(from);
+  assert.equal(redirect.status, 301, from);
+  assert.equal(new URL(redirect.headers.get("location"), base).pathname, to);
+}
 const bodies = [];
-for (const agent of ["Mozilla/5.0", "Googlebot", "GPTBot", "ClaudeBot", "PerplexityBot"]) {
+for (const agent of ["Mozilla/5.0", "Googlebot", "bingbot", "OAI-SearchBot", "GPTBot", "ClaudeBot", "PerplexityBot"]) {
   const response = await request("/tr", { "User-Agent": agent });
   assert.equal(response.status, 200, agent);
   bodies.push(inspect(await response.text()).text);
