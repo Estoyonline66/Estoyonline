@@ -112,7 +112,7 @@ assert.ok(sitemap.includes("<loc>" + origin + "/en/free-lesson</loc>"));
 for (const locale of ["en", "tr"]) for (const route of routes) assert.ok(sitemap.includes(`<loc>${origin}/${locale}${route}</loc>`));
 assert.doesNotMatch(sitemap, /payment|_res|studio|Organizarcourses|lastmod/);
 assert.equal((sitemap.match(/hreflang="tr"/g) || []).length, 14);
-console.log("PASS bilingual sitemap: 14 canonical pages with reciprocal alternates");
+console.log("PASS bilingual sitemap: 14 bilingual URLs plus English trial");
 
 const robotsResponse = await request("/robots.txt");
 assert.equal(robotsResponse.status, 200);
@@ -145,7 +145,7 @@ for (const path of ["/en/payment", "/tr/payment", "/tr/Organizarcourses342X", "/
 for (const language of ["en", "tr"]) {
   const response = await request("/?g=1", { "Accept-Language": language });
   assert.equal(response.status, 302);
-  const target = new URL(response.headers.get("location"));
+  const target = new URL(response.headers.get("location"), base);
   if (language === "tr" || base !== origin) assert.equal(target.pathname, "/" + language);
   else assert.match(target.pathname, /^\/(en|tr)$/);
   assert.equal(target.search, "");
@@ -157,11 +157,16 @@ for (const [from, to] of Object.entries({ "/kurslar-1": "/tr/courses", "/online-
   assert.equal(redirect.status, 301, from);
   assert.equal(new URL(redirect.headers.get("location"), base).pathname, to);
 }
-const bodies = [];
-for (const agent of ["Mozilla/5.0", "Googlebot", "bingbot", "OAI-SearchBot", "GPTBot", "ClaudeBot", "PerplexityBot"]) {
-  const response = await request("/tr", { "User-Agent": agent });
-  assert.equal(response.status, 200, agent);
-  bodies.push(inspect(await response.text()).text);
+for (const path of ["/tr", "/en"]) {
+  const agents = ["Mozilla/5.0", "Googlebot", "bingbot", "OAI-SearchBot", "GPTBot", "ClaudeBot", "Claude-SearchBot", "PerplexityBot"];
+  const bodies = [];
+  for (const agent of agents) {
+    const response = await request(path, { "User-Agent": agent });
+    assert.equal(response.status, 200, agent);
+    const page = inspect(await response.text());
+    assert.equal(page.lang, path.slice(1));
+    bodies.push(page.text);
+  }
+  assert.ok(bodies.every(body => body === bodies[0]), path + ": crawler text differs");
+  console.log("PASS", path, "identical text for", agents.join(", "));
 }
-assert.ok(bodies.every((body) => body === bodies[0]), "Crawlers and visitors receive the same content");
-console.log("PASS identical page text for visitors, Googlebot, GPTBot, ClaudeBot and PerplexityBot");
