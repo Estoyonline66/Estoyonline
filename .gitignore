@@ -45,3 +45,12 @@ next-env.d.ts
 .env*.local
 /outputs
 instagram-takipciler-kismi.txt
+*.txt
+instagram-arama-ilerleme.json
+instagram-ayirma-on-inceleme.json
+instagram-belirsiz-profil-ilerleme.json
+instagram-disa-aktarim-baslatildi.jpg
+instagram-disa-aktarim-onay.jpg
+instagram-karsilastirma-2026-11-23.json
+instagram-kullanici-adi-ayirma-kurallari.json
+Instagram_followers_guncel_v2.xlsx

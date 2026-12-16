@@ -107,11 +107,6 @@
         "media":"/videos/teachers/sabri.mp4"
       },
       {
-        "name": "DANIELA",
-        "about": "Arjantinlidir, Buenos Aires'te yaşamaktadır. Öğretmeyi çok sever. 2004 yılında yabancılara İspanyolca öğretmeye başladı ve 2008 yılında kendi okulunu açtı. Okul 2015 yılında Üniversitenin bir parçası haline geldi. Ana dili olan İspanyolca'nın yanı sıra Fransızca, İngilizce, Portekizce, İbranice ve İtalyanca da konuşmaktadır. İletişim Bilimleri bölümünden mezun oldu. Buenos Aires Üniversitesi'nde Edebiyat ve Tel Aviv Üniversitesi'nde Dilbilim ve Fransız Edebiyatı okudu. Boş zamanlarında çocuklarıyla birlikte olmayı, ailesiyle vakit geçirmeyi ve seyahat etmeyi seviyor. ",
-        "media":"/videos/teachers/dani.mp4"
-      },
-      {
         "name": "MAITA",
         "about": "Maita çok küçük yaşlardan itibaren İngilizce eğitimi gördü ve o yaşlarda dile merak sardı. Üniversitede mimarlık okudu, ama dil öğretmeni olmak istediğini keşfetti ve kariyer değişikliğine gitti. Öğrencilerin ihtiyaçlarına göre kişiselleştirilmiş dil öğretimine yoğunlaştı ve bu konuda çeşitli kurslar ile kendini geliştirdi. Özellikle çocuklar için yabancı dil eğitiminde uzmanlaştı. Derslerinde dijital araçları ve modern yöntemleri etkili biçimde kullanma konusunda tecrübelidir. Ayrıca eğitim yöntemi olarak oyunlara ağırlık verir. Maita'nın bir başka tutkusu ise yemek yapmaktır. İspanyol ve Latin Amerika mutfağının inceliklerini keşfetmeye bayılır.",
         "media":"/videos/teachers/maia.mp4"
@@ -135,6 +130,16 @@
         "name": "EMILY",
         "about": "Emily İngilizdir, İngiltere Northampton doğmuş ve büyümüştür, İngilizce öğretmeni olarak özel dersler vermektedir. Barcelona Üniversitesinden Grafik Tasarım alanında dereceye sahiptir. Grafik tasarım konusundaki deneyimi sayesinde öğrenmeyi eğlenceli hale getiren görseller hazırlamaya bayılır. Kiddo vb birçok okulda online ve yüz yüze ders verme tecrübesi edinmiştir. Fotoğrafçılığa ve yeni insanlarla tanışmak en keyif aldığı konulardandır. Seyahate çıktığınızda, yeni insanlarla tanışırken veya İngilizce şakaları anlamaya başladığınızda Emily'nin ne kadar farklı bir öğretmen olduğunu keşfedeceksiniz.",
         "media": "/videos/teachers/emily.mp4"
+      },
+      {
+        "name": "CAROLINA",
+        "about": "Carolina Arjantinli ve Tucumán’da yaşıyor. Üniversiteden 2014’te mezun olduktan sonra farklı okullarda Dil ve Edebiyat dersleri vermeye başladı. Sanat, müzik, fotoğraf ve edebiyata olan ilgisini çocuklar, gençler ve yetişkinler için düzenlediği edebiyat atölyelerinde bir araya getirdi. 2024’te yabancılara İspanyolca öğretimi alanında eğitim aldı ve o zamandan beri büyük bir tutku ve özveriyle ders veriyor. Akıcı İngilizce konuşuyor. Kitap okumayı, belgesel izlemeyi ve seyahat etmeyi çok seviyor.",
+        "media": "/videos/teachers/carolina-tucuman.mp4"
+      },
+      {
+        "name": "DIANA",
+        "about": "Diana seyahate, dillere ve felsefeye tutkuyla bağlı. Universidad Nacional del Sur’da felsefe alanında lisans ve doktora derecelerini aldı. 2022’de yabancı dil olarak İspanyolca öğretimi (ELE) sertifikası aldı. O zamandan beri Arjantin ve İtalya’dan ders veriyor. Farklı kültürlere ve dünyayı anlamanın farklı yollarına duyduğu merak ile seyahat sevgisi, öğretme biçimine yansıyor. Derslerinde öğrencilerini motive etmeyi ve kendilerini ifade edebilecekleri, deneyimlerini paylaşabilecekleri ve yeni bakış açıları keşfedebilecekleri sıcak bir ortam yaratmayı amaçlıyor. Ona göre bir dili öğrenmek ve öğretmek, insanların kalbine dokunmak ve dünyaya bakışını genişletmek için bir fırsat.",
+        "media": "/videos/teachers/diana.mp4"
       }
     ]
   },
