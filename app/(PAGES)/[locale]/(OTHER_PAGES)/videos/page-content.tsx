@@ -2,6 +2,7 @@
 // import react from "react"
 
 import GeneralHero from "@/components/GeneralHero";
+import StoryCarousel from "@/components/StoryCarousel";
 import VideoCard from "@/components/sections/Videos/VideoCard";
 import { DoubleLeft, DoubleRight, VideoLinedBottom } from "@/components/shapes";
 import { useTranslation } from "@/contexts/TranslationProvider";
@@ -26,6 +27,7 @@ export default function Videos() {
           <VideoCard key={ind} {...vid} />
         ))}
       </section>
+      <StoryCarousel />
     </>
   );
 }

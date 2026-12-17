@@ -105,12 +105,14 @@ for (const locale of ["en", "tr"]) {
       }
     }
     if (route === "/contact") { includes(data.contact.contactDescription); includes(data.contact.officeAddressDescription); }
-    if (!route) {
+    if (!route || route === "/videos") {
       const clips = JSON.parse(readFileSync(new URL("../lib/stories.json", import.meta.url), "utf8"));
       const sections = graph.find(item => item.hasPart).hasPart;
-      assert.equal(sections[0]["@id"], origin + path + "#student-comments");
+      if (!route) assert.equal(sections[0]["@id"], origin + path + "#student-comments");
+      const strip = sections.find(item => item["@id"] === origin + path + "#story-heading");
+      assert.equal((html.match(/id="story-heading"/g) || []).length, 1);
       assert.ok(sections.every(section => section.inLanguage === locale));
-      assert.deepEqual(sections[1].mentions.map(item => item["@id"]), clips.map(clip => origin + path + "/stories#story-" + clip.id));
+      assert.deepEqual(strip.mentions.map(item => item["@id"]), clips.map(clip => origin + "/" + locale + "/stories#story-" + clip.id));
       for (const clip of clips) {
         assert.ok(page.anchors.includes("/" + locale + "/stories#story-" + clip.id));
         includes(clip[locale].title);
@@ -207,7 +209,7 @@ for (const [from, to] of Object.entries({ "/kurslar-1": "/tr/courses", "/online-
   assert.equal(redirect.status, 301, from);
   assert.equal(new URL(redirect.headers.get("location"), base).pathname, to);
 }
-for (const path of ["/tr", "/en", "/tr/stories", "/en/stories"]) {
+for (const path of ["/tr", "/en", "/tr/stories", "/en/stories", "/tr/videos", "/en/videos"]) {
   const agents = ["Mozilla/5.0", "Googlebot", "bingbot", "OAI-SearchBot", "GPTBot", "ClaudeBot", "Claude-SearchBot", "PerplexityBot"];
   const bodies = [];
   for (const agent of agents) {

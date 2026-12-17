@@ -102,12 +102,12 @@ export function pageStructuredData(locale: Locale, route: PublicRoute, prices?: 
       ],
     });
   }
-  if (route === "/") {
+  if (route === "/" || route === "/videos") {
     graph[2].hasPart = [
-      {
+      ...(route === "/" ? [{
         "@type": "WebPageElement", "@id": url + "#student-comments",
         name: data.testimonials.title, inLanguage: locale, about: { "@id": organizationId },
-      },
+      }] : []),
       {
         "@type": "WebPageElement", "@id": url + "#story-heading",
         name: locale === "tr" ? "Video Hikayeler" : "Video Stories", inLanguage: locale,
