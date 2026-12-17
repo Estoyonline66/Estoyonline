@@ -105,13 +105,15 @@ for (const locale of ["en", "tr"]) {
       const list = graph.find(item => item.mainEntity).mainEntity.itemListElement;
       assert.equal(list.length, clips.length);
       assert.equal((html.match(/<video\b/g) || []).length, clips.length);
+      assert.doesNotMatch(html, /<time\b|Çok dilli bir evden|From a multilingual home/);
       for (const [i, clip] of clips.entries()) {
-        includes(clip.original);
-        includes(clip[locale].summary);
-        if (locale === "tr") includes(clip.translation);
+        const transcript = locale === "tr" ? clip.translation : clip.original;
+        assert.equal(page.text.split(normalize(transcript)).length, 2);
+        assert.ok(!page.text.includes(normalize(locale === "tr" ? clip.original : clip.translation)));
+        assert.ok(!page.text.includes(normalize(clip[locale].summary)));
         const video = list[i].item;
         assert.equal(video["@type"], "VideoObject");
-        assert.equal(video.transcript, clip.original);
+        assert.equal(video.transcript, transcript);
         for (const [attr, url] of [["src", video.contentUrl], ["poster", video.thumbnailUrl]]) {
           const asset = new URL(url);
           assert.equal(asset.origin, origin);

@@ -25,7 +25,7 @@ export function pageDescription(locale: Locale, route: PublicRoute) {
     "/teachers": ["Ana Dili İspanyolca Olan Öğretmenlerimiz", "İspanya ve Latin Amerika’da yaşayan İspanyolca öğretmenlerimizi tanıyın. Öğretmenlerin deneyimlerini ve ders yaklaşımlarını keşfedin."],
     "/price": ["Online İspanyolca Kursu ve Özel Ders Fiyatları", "Türkiye’de ve yurt dışında yaşayanlar için İspanyolca grup kurslarının toplam ücretlerini, ders sürelerini ve özel ders fiyatlarını karşılaştırın."],
     "/contact": ["İspanyolca Kursu İçin İletişim ve Kayıt", "Seviyenize uygun İspanyolca grubunu, kayıt koşullarını ve ders saatlerini öğrenmek için EstoyOnline ekibine WhatsApp üzerinden ulaşın."],
-    "/stories": ["İspanyolca Öğrenirken | Video Hikâyeleri", "İçerik üreticilerinin gözünden EstoyOnline ile İspanyolca öğrenmeyi keşfedin. Kısa videoları izleyin, İngilizce konuşma metinlerini ve Türkçe çevirilerini okuyun."],
+    "/stories": ["İspanyolca Öğrenirken | Video Hikâyeleri", "İçerik üreticilerinin gözünden EstoyOnline ile İspanyolca öğrenmeyi keşfedin. Kısa videoları izleyin, konuşmaların Türkçe çevirilerini okuyun."],
     "/videos": ["Online İspanyolca Derslerinden Videolar", "İspanyolca derslerimizden videolar izleyin. Öğretmenlerimizin sınıfta kullandığı etkinlikleri ve öğrencilerin konuşma pratiğini yakından görün."],
     "/freecourse": ["Ücretsiz Online İspanyolca Mini Kursu", "Yeni başlayanlar için dört derslik ücretsiz İspanyolca mini kursunu tanıyın. Zoom derslerinin tarihlerini ve kayıt durumunu WhatsApp üzerinden sorun."],
   } : {
@@ -114,7 +114,7 @@ export function pageStructuredData(locale: Locale, route: PublicRoute, prices?: 
             name: story[locale].title, description: story[locale].summary,
             thumbnailUrl: media + ".jpg", contentUrl: media + ".mp4",
             uploadDate: story.utc, duration: "PT" + story.duration + "S",
-            inLanguage: "en", transcript: story.original,
+            inLanguage: "en", transcript: locale === "tr" ? story.translation : story.original,
             creator: { "@type": "Person", name: "@" + story.author, url: "https://www.instagram.com/" + story.author + "/" },
             publisher: { "@id": organizationId },
           },
