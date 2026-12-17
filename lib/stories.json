@@ -413,5 +413,62 @@
       "summary": "A Christmas light projection on Málaga Cathedral is accompanied by captions in Spanish, English and Turkish.",
       "text": "The Christmas video mapping show on Málaga Cathedral’s façade and south tower is one of the city’s most magical holiday plans."
     }
+  },
+  {
+    "id": "26",
+    "utc": "2026-12-09T11:02:44Z",
+    "duration": 27.793,
+    "author": "chefdevan",
+    "language": "es",
+    "kind": "speech",
+    "archive": false,
+    "tr": {
+      "title": "Devan kendini İspanyolca tanıtıyor",
+      "summary": "Devan, İspanyolca kendini tanıtırken adını, nereli olduğunu, mesleğini ve yaşını söyleme pratiği yapıyor.",
+      "text": "Merhaba, günaydın. Benim adım… “Me llamo” mu, “me llama” mı? “Me llamo.” Benim adım Devan. Kanada’dan, Ontario’danım. Kanadalıyım. Aşçıyım ve 42 yaşındayım."
+    },
+    "en": {
+      "title": "Devan introduces himself in Spanish",
+      "summary": "Devan practises a short Spanish introduction, giving his name, where he comes from, his job and his age.",
+      "text": "Hello, good morning. My name is… Is it “me llamo” or “me llama”? “Me llamo.” My name is Devan. I’m from Canada. I’m from Ontario. I’m Canadian. I’m a chef and I’m 42 years old."
+    }
+  },
+  {
+    "id": "27",
+    "utc": "2026-12-09T11:04:35Z",
+    "duration": 20.177,
+    "author": "chefdevan",
+    "language": "en",
+    "kind": "caption",
+    "archive": false,
+    "tr": {
+      "title": "İlk haftanın sürpriz misafiri",
+      "summary": "Devan’ın paylaştığı çevrim içi İspanyolca dersinde grubun bir üyesine küçük bir köpek eşlik ediyor.",
+      "text": "Dünyanın en iyi öğrencileri bu hafta harika online okulumuzda İspanyolcaya başladı!"
+    },
+    "en": {
+      "title": "A surprise guest in the first week",
+      "summary": "Devan shares a snapshot of his online Spanish group with a little dog joining one of the students on camera.",
+      "text": "The best students in the world started studying Spanish this week at our online awesome school!"
+    }
+  },
+  {
+    "id": "28",
+    "utc": "2026-12-09T14:10:54Z",
+    "duration": 20.159,
+    "author": "turkishteachersema",
+    "language": "tr",
+    "kind": "caption",
+    "archive": false,
+    "tr": {
+      "title": "Sema yeniden İspanyolca dersinde",
+      "summary": "Sema, EstoyOnline ile İspanyolcaya dönüşünü duyuruyor ve ilerlemesini takipçileriyle paylaşmayı planlıyor.",
+      "text": "“Okulumuza hoş geldin, Sema!” Onlarla İspanyolca derslerine tekrar başlıyorum. Bu süreçte yaşadıklarımı ve ilerlememi burada, sayfamda sizlerle paylaşacağım."
+    },
+    "en": {
+      "title": "Sema returns to Spanish classes",
+      "summary": "Sema announces her return to Spanish lessons with EstoyOnline and plans to share her progress with her followers.",
+      "text": "“Welcome to our school, Sema!” I’m starting Spanish lessons with them again. I’ll be sharing my journey and progress with you all here on my page."
+    }
   }
 ]
