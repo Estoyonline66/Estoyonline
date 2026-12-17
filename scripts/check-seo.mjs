@@ -76,7 +76,12 @@ for (const locale of ["en", "tr"]) {
       assert.ok(description.length >= 120 && description.length <= 160, `${path}: concise homepage search description`);
       assert.equal(page.headings[0], normalize(`${data.home.HeroTitle} ${data.home.HeroYellowTitle} ${data.home.HeroTitle2}`), `${path}: preserve visible headline`);
       for (const key of ["HeroTitle", "HeroYellowTitle", "HeroTitle2", "LearnSpanishtitle", "LearnSpanishdescription", "homeAboutDescription", "homeAboutDescription2", "homeSubAboutTitle"]) includes(data.home[key]);
-      for (const item of data.testimonials.items) { includes(item.personName); includes(item.firstComment); }
+      assert.doesNotMatch(page.text, /Responder|Ocultar|Ver traducci[oó]n/);
+      assert.equal((html.match(/<blockquote\b/g) || []).length, data.testimonials.items.length);
+      for (const item of data.testimonials.items) {
+        includes(item.personName);
+        assert.equal(page.text.split(normalize(item.firstComment)).length, 2, path + ": unique comment " + item.personName);
+      }
     }
     if (route === "/courses") {
       for (const item of data.courses.accordionData) {
@@ -102,6 +107,10 @@ for (const locale of ["en", "tr"]) {
     if (route === "/contact") { includes(data.contact.contactDescription); includes(data.contact.officeAddressDescription); }
     if (!route) {
       const clips = JSON.parse(readFileSync(new URL("../lib/stories.json", import.meta.url), "utf8"));
+      const sections = graph.find(item => item.hasPart).hasPart;
+      assert.equal(sections[0]["@id"], origin + path + "#student-comments");
+      assert.ok(sections.every(section => section.inLanguage === locale));
+      assert.deepEqual(sections[1].mentions.map(item => item["@id"]), clips.map(clip => origin + path + "/stories#story-" + clip.id));
       for (const clip of clips) {
         assert.ok(page.anchors.includes("/" + locale + "/stories#story-" + clip.id));
         includes(clip[locale].title);
@@ -123,6 +132,7 @@ for (const locale of ["en", "tr"]) {
         assert.ok(!page.text.includes(normalize(clip[locale].summary)));
         const video = list[i].item;
         assert.equal(video["@type"], "VideoObject");
+        assert.equal(video.url, origin + path + "#story-" + clip.id);
         assert.equal(video.transcript, transcript);
         for (const [attr, url] of [["src", video.contentUrl], ["poster", video.thumbnailUrl]]) {
           const asset = new URL(url);
@@ -195,14 +205,14 @@ for (const [from, to] of Object.entries({ "/kurslar-1": "/tr/courses", "/online-
   assert.equal(redirect.status, 301, from);
   assert.equal(new URL(redirect.headers.get("location"), base).pathname, to);
 }
-for (const path of ["/tr", "/en"]) {
+for (const path of ["/tr", "/en", "/tr/stories", "/en/stories"]) {
   const agents = ["Mozilla/5.0", "Googlebot", "bingbot", "OAI-SearchBot", "GPTBot", "ClaudeBot", "Claude-SearchBot", "PerplexityBot"];
   const bodies = [];
   for (const agent of agents) {
     const response = await request(path, { "User-Agent": agent });
     assert.equal(response.status, 200, agent);
     const page = inspect(await response.text());
-    assert.equal(page.lang, path.slice(1));
+    assert.equal(page.lang, path.split("/")[1]);
     bodies.push(page.text);
   }
   assert.ok(bodies.every(body => body === bodies[0]), path + ": crawler text differs");

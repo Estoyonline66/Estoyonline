@@ -1,6 +1,7 @@
 "use client";
 import ImageBox from "@/components/ImageBox";
-import { Marquee } from "@/components/magicui/marquee";
+import useEmblaCarousel from "embla-carousel-react";
+import AutoScroll from "embla-carousel-auto-scroll";
 import { AnimatedSunLogo } from "@/components/shapes/logo";
 import { useTranslation } from "@/contexts/TranslationProvider";
 import { TestimonialItem } from "@/types/PropTypes";
@@ -32,29 +33,41 @@ export default function TestimonialCarousel() {
   };
 
   const { title = defaultTestimonials.title, items = defaultTestimonials.items } = testimonialsData || {};
+  // Match the old 50-second lap without cloning the comments.
+  const [viewport] = useEmblaCarousel({ loop: true, align: "start", dragFree: true }, [
+    AutoScroll({
+      speed: (320 + 16) * items.length / (50 * 60),
+      startDelay: 0, stopOnMouseEnter: true, stopOnInteraction: false,
+      breakpoints: {
+        "(max-width: 497px)": { speed: (274 + 16) * items.length / (50 * 60) },
+        "(prefers-reduced-motion: reduce)": { active: false },
+      },
+    }),
+  ]);
 
   return (
-    <section className="w-full flex flex-col gap-10 items-center justify-center bg-white py-20 px-4 relative overflow-x-hidden md:px-10 lg:px-20 dark:bg-gray-800">
-      <h3 className="font-bold text-xl sm:text-2xl lg:text-4xl text-center dark:text-white">
+    <section aria-labelledby="student-comments" className="w-full flex flex-col gap-10 items-center justify-center bg-white py-20 px-4 relative overflow-x-hidden md:px-10 lg:px-20 dark:bg-gray-800">
+      <h2 id="student-comments" className="font-bold text-xl sm:text-2xl lg:text-4xl text-center dark:text-white">
         {title}
-      </h3>
+      </h2>
       <AnimatedSunLogo
         svg={{
           className:
             "size-40 sm:size-60 absolute -top-20 left-[calc(100%-5rem)] z-0 sm:left-[calc(100%-7.5rem)] dark:opacity-20",
         }}
       />
-      <div className="relative flex w-full flex-col items-center bg-white dark:bg-gray-700 justify-center z-[1] overflow-hidden">
-        <Marquee pauseOnHover className="[--duration:50s]">
-          {items.map((testimony, index) => (
-            <div
-              key={index}
-              className="relative h-full bg-white dark:bg-gray-600 w-fit max-w-[100vw] min-[300px]:max-w-[70vw] min-[498px]:max-w-80 cursor-pointer overflow-hidden rounded-xl border p-4 mx-0 dark:border-gray-500"
+      <div ref={viewport} className="relative w-full bg-white dark:bg-gray-700 z-[1] overflow-hidden py-2">
+        <ul className="flex gap-4 [touch-action:pan-y_pinch-zoom]">
+          {items.map(testimony => (
+            <li
+              key={testimony.personName}
+              className="relative bg-white dark:bg-gray-600 w-[70vw] min-[498px]:w-80 shrink-0 cursor-grab overflow-hidden rounded-xl border p-4 dark:border-gray-500"
             >
               <div className="flex gap-2">
-                <span className="w-8 h-8 rounded-full overflow-hidden shrink-0">
+                <span aria-hidden="true" className="w-8 h-8 rounded-full overflow-hidden shrink-0">
                   <ImageBox
                     src={testimony.image}
+                    width={32} height={32} draggable={false}
                     className="w-full h-full object-cover object-center"
                   />
                 </span>
@@ -77,21 +90,16 @@ export default function TestimonialCarousel() {
                       </div>
                     </span>
                   </div>
-                  <p className="text-xs dark:text-gray-200">{testimony.firstComment}</p>
-                  <div className="w-full flex items-center justify-between text-xs text-neutral-400 dark:text-gray-300 flex-wrap">
-                    <p>Responder</p>
-                    <p>Ocultar</p>
-                    <p>Ver traduccion</p>
-                  </div>
-                  <div className="w-full flex flex-col items-center gap-2 text-center">
+                  <blockquote className="text-xs dark:text-gray-200">{testimony.firstComment}</blockquote>
+                  <div className="mt-7 w-full flex flex-col items-center gap-2 text-center">
                     <strong className="text-sm dark:text-white">{testimony.personName}</strong>
                     <q className="text-xs dark:text-gray-300">{testimony.lastComment}</q>
                   </div>
                 </div>
               </div>
-            </div>
+            </li>
           ))}
-        </Marquee>
+        </ul>
       </div>
     </section>
   );

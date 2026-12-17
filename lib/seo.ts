@@ -102,6 +102,22 @@ export function pageStructuredData(locale: Locale, route: PublicRoute, prices?: 
       ],
     });
   }
+  if (route === "/") {
+    graph[2].hasPart = [
+      {
+        "@type": "WebPageElement", "@id": url + "#student-comments",
+        name: data.testimonials.title, inLanguage: locale, about: { "@id": organizationId },
+      },
+      {
+        "@type": "WebPageElement", "@id": url + "#story-heading",
+        name: locale === "tr" ? "Video Hikayeler" : "Video Stories", inLanguage: locale,
+        mentions: stories.map(story => ({
+          "@id": pageUrl(locale, "/stories") + "#story-" + story.id,
+          name: story[locale].title,
+        })),
+      },
+    ];
+  }
   if (route === "/stories") {
     graph[2].mainEntity = {
       "@type": "ItemList",
@@ -111,10 +127,12 @@ export function pageStructuredData(locale: Locale, route: PublicRoute, prices?: 
           "@type": "ListItem", position: index + 1,
           item: {
             "@type": "VideoObject", "@id": url + "#story-" + story.id,
+            url: url + "#story-" + story.id,
             name: story[locale].title, description: story[locale].summary,
             thumbnailUrl: media + ".jpg", contentUrl: media + ".mp4",
             uploadDate: story.utc, duration: "PT" + story.duration + "S",
             inLanguage: "en", transcript: locale === "tr" ? story.translation : story.original,
+            isPartOf: { "@id": url + "#webpage" },
             creator: { "@type": "Person", name: "@" + story.author, url: "https://www.instagram.com/" + story.author + "/" },
             publisher: { "@id": organizationId },
           },

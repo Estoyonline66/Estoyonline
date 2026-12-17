@@ -1,5 +1,6 @@
 import { pageDescription, pageUrl, publicRoutes, siteUrl } from "@/lib/seo";
 import { locales } from "@/lib/i18n";
+import stories from "@/lib/stories.json";
 
 export function GET() {
   const sections = locales.map((locale) => [
@@ -8,6 +9,10 @@ export function GET() {
       const { title, description } = pageDescription(locale, route);
       return `- [${title}](${pageUrl(locale, route)}): ${description}`;
     }),
+    `- [${locale === "tr" ? "Öğrencilerin İspanyolca dersleri hakkındaki yorumları" : "Student comments on Spanish classes"}](${pageUrl(locale, "/")}#student-comments)`,
+    ...stories.map(story =>
+      `- [${story[locale].title}](${pageUrl(locale, "/stories")}#story-${story.id}) — ${locale === "tr" ? "İngilizce video ve Türkçe çeviri" : "English video and transcript"} (@${story.author})`
+    ),
   ].join("\n"));
   const body = [
     "# EstoyOnline.es", "",
