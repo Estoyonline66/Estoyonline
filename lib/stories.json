@@ -168,43 +168,5 @@
       "summary": "The creator jokes about the mental effort of learning Spanish while sharing a moment from week five.",
       "text": "“I don’t know how to say it in Spanish. Lordo de los Ringos!” “We changed the plane ticket. Now we have more time to prepare for the trip. That’s the preterite tense. Besides, he didn’t make all his films in Spanish.”"
     }
-  },
-  {
-    "id": "27",
-    "utc": "2026-12-09T11:04:35Z",
-    "duration": 20.177,
-    "author": "chefdevan",
-    "language": "en",
-    "kind": "caption",
-    "archive": false,
-    "tr": {
-      "title": "İlk haftanın sürpriz misafiri",
-      "summary": "Devan’ın paylaştığı çevrim içi İspanyolca dersinde grubun bir üyesine küçük bir köpek eşlik ediyor.",
-      "text": "Dünyanın en iyi öğrencileri bu hafta harika online okulumuzda İspanyolcaya başladı!"
-    },
-    "en": {
-      "title": "A surprise guest in the first week",
-      "summary": "Devan shares a snapshot of his online Spanish group with a little dog joining one of the students on camera.",
-      "text": "The best students in the world started studying Spanish this week at our online awesome school!"
-    }
-  },
-  {
-    "id": "28",
-    "utc": "2026-12-09T14:10:54Z",
-    "duration": 20.159,
-    "author": "turkishteachersema",
-    "language": "tr",
-    "kind": "caption",
-    "archive": false,
-    "tr": {
-      "title": "Sema yeniden İspanyolca dersinde",
-      "summary": "Sema, EstoyOnline ile İspanyolcaya dönüşünü duyuruyor ve ilerlemesini takipçileriyle paylaşmayı planlıyor.",
-      "text": "“Okulumuza hoş geldin, Sema!” Onlarla İspanyolca derslerine tekrar başlıyorum. Bu süreçte yaşadıklarımı ve ilerlememi burada, sayfamda sizlerle paylaşacağım."
-    },
-    "en": {
-      "title": "Sema returns to Spanish classes",
-      "summary": "Sema announces her return to Spanish lessons with EstoyOnline and plans to share her progress with her followers.",
-      "text": "“Welcome to our school, Sema!” I’m starting Spanish lessons with them again. I’ll be sharing my journey and progress with you all here on my page."
-    }
   }
 ]
