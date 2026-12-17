@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
+import AutoScroll from "embla-carousel-auto-scroll";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "@/contexts/TranslationProvider";
@@ -97,24 +98,36 @@ export function StoryAlbum({ startIndex = 0, close }: { startIndex?: number; clo
 }
 
 export default function StoryCarousel() {
-  const carousel = useStories(0);
-  const { viewport, tr, locale } = carousel;
+  const { language } = useTranslation();
+  const tr = language === "tr";
+  const locale = tr ? "tr" : "en";
+  const [viewport, api] = useEmblaCarousel({ loop: true, dragFree: true }, [
+    AutoScroll({
+      speed: 0.8, startDelay: 0, stopOnMouseEnter: true, stopOnInteraction: false,
+      breakpoints: { "(prefers-reduced-motion: reduce)": { active: false } },
+    }),
+  ]);
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   useEffect(() => {
     if (open === null) return;
+    const scroll = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? undefined : api?.plugins().autoScroll;
+    scroll?.stop();
     const modal = dialog.current!;
     modal.querySelector("button")?.focus({ preventScroll: true });
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = previous; };
-  }, [open]);
+    return () => {
+      document.body.style.overflow = previous;
+      if (!api?.rootNode().matches(":hover, :has(:focus-visible)")) scroll?.play();
+    };
+  }, [open, api]);
   return (
     <section className={styles.strip} aria-labelledby="story-heading">
-      <div className={styles.bar}>
-        <h2 id="story-heading">{tr ? "Video hikâyeleri" : "Creator stories"}</h2>
-        <Controls carousel={carousel} />
-      </div>
+      <h2 id="story-heading" className="mb-10 text-center text-xl font-bold sm:text-2xl lg:text-4xl">
+        {tr ? "Video Hikayeler" : "Video Stories"}
+      </h2>
       <div className={styles.viewport} ref={viewport}>
         <div className={styles.track}>
           {stories.map((story, i) => (
@@ -127,7 +140,7 @@ export default function StoryCarousel() {
                   setOpen(i);
                 }}>
                 <span className={styles.poster}>
-                  <Image src={"/stories/" + story.id + ".jpg"} fill sizes="112px" alt="" draggable={false} />
+                  <Image src={"/stories/" + story.id + ".jpg"} fill sizes="280px" alt="" draggable={false} />
                   <span><Play size={16} fill="currentColor" /></span>
                 </span>
                 <span className={styles.label}>
