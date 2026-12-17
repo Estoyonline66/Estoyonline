@@ -7,6 +7,8 @@
 .viewport { overflow:hidden; }
 .track { display:flex; touch-action:pan-y pinch-zoom; }
 .strip > .viewport { max-width:930px; margin:auto; }
+/* Keep one card outside the viewport for Embla's continuous loop. */
+.strip > .viewport:has(.preview:nth-child(3):last-child) { max-width:620px; }
 .preview { flex:0 0 min(72%,310px); min-width:0; padding:6px 10px; }
 .preview a { display:flex; flex-direction:column; gap:1rem; height:100%; padding:10px; border-radius:20px; border:1px solid #e6e3df; box-shadow:0 2px 6px #2520160a; background:white; transition:border-color .2s; }
 .preview a:hover { border-color:#fabd12; }
