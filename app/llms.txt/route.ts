@@ -11,7 +11,9 @@ export function GET() {
     }),
     `- [${locale === "tr" ? "Öğrencilerin İspanyolca dersleri hakkındaki yorumları" : "Student comments on Spanish classes"}](${pageUrl(locale, "/")}#student-comments)`,
     ...stories.map(story =>
-      `- [${story[locale].title}](${pageUrl(locale, "/stories")}#story-${story.id}) — ${locale === "tr" ? "İngilizce video ve Türkçe çeviri" : "English video and transcript"} (@${story.author})`
+      `- [${story[locale].title}](${pageUrl(locale, "/stories")}#story-${story.id}) — ${story.kind === "speech"
+        ? (locale === "tr" ? "Türkçe konuşma metni" : "English transcript")
+        : (locale === "tr" ? "Türkçe ekran metni" : "On-screen text in English")}${story.author ? " (@" + story.author + ")" : ""}`
     ),
   ].join("\n"));
   const body = [

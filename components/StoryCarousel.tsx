@@ -83,9 +83,10 @@ export function StoryAlbum({ startIndex = 0, close }: { startIndex?: number; clo
                 <article id={"story-" + story.id} inert={!!api && current !== i} className={styles.card}>
                   <video controls playsInline preload="none" aria-label={title} poster={media + ".jpg"} src={media + ".mp4"} />
                   <div className={styles.copy}>
-                    <a href={"https://www.instagram.com/" + story.author + "/"} rel="sponsored noopener noreferrer" target="_blank">@{story.author}</a>
+                    {story.author && <a href={"https://www.instagram.com/" + story.author + "/"} rel="sponsored noopener noreferrer" target="_blank">@{story.author}</a>}
                     <h2>{title}</h2>
-                    <p>{tr ? story.translation : story.original}</p>
+                    {story.archive && <small className="block mb-3 text-neutral-600">{tr ? "Bu paylaşım eski bir döneme aittir. Güncel bilgileri kontrol edin." : "This is an earlier post. Please check the current details."} <a href={`/${locale}/courses`}>{tr ? "Ders programı" : "Schedule"}</a> · <a href={`/${locale}/price`}>{tr ? "Ücretler" : "Fees"}</a></small>}
+                    <p>{story[locale].text}</p>
                   </div>
                 </article>
               </div>
@@ -146,7 +147,7 @@ export default function StoryCarousel() {
                 <span className={styles.label}>
                   <small>{tr ? "Bölüm" : "Part"} {i + 1}</small>
                   <strong>{story[locale].title}</strong>
-                  <span>@{story.author}</span>
+                  {story.author && <span>@{story.author}</span>}
                 </span>
               </a>
             </div>

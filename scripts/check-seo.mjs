@@ -126,14 +126,16 @@ for (const locale of ["en", "tr"]) {
       assert.equal((html.match(/<video\b/g) || []).length, clips.length);
       assert.doesNotMatch(html, /<time\b|Çok dilli bir evden|From a multilingual home/);
       for (const [i, clip] of clips.entries()) {
-        const transcript = locale === "tr" ? clip.translation : clip.original;
+        const transcript = clip[locale].text;
         assert.equal(page.text.split(normalize(transcript)).length, 2);
-        assert.ok(!page.text.includes(normalize(locale === "tr" ? clip.original : clip.translation)));
+        assert.ok(!page.text.includes(normalize(clip[locale === "tr" ? "en" : "tr"].text)));
         assert.ok(!page.text.includes(normalize(clip[locale].summary)));
         const video = list[i].item;
         assert.equal(video["@type"], "VideoObject");
         assert.equal(video.url, origin + path + "#story-" + clip.id);
-        assert.equal(video.transcript, transcript);
+        assert.equal(video.inLanguage, clip.language);
+        assert.equal(video[clip.kind === "speech" ? "transcript" : "text"], transcript);
+        assert.equal(video.creator?.name, clip.author ? "@" + clip.author : undefined);
         for (const [attr, url] of [["src", video.contentUrl], ["poster", video.thumbnailUrl]]) {
           const asset = new URL(url);
           assert.equal(asset.origin, origin);

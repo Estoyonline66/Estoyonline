@@ -131,9 +131,10 @@ export function pageStructuredData(locale: Locale, route: PublicRoute, prices?: 
             name: story[locale].title, description: story[locale].summary,
             thumbnailUrl: media + ".jpg", contentUrl: media + ".mp4",
             uploadDate: story.utc, duration: "PT" + story.duration + "S",
-            inLanguage: "en", transcript: locale === "tr" ? story.translation : story.original,
+            inLanguage: story.language,
+            ...(story.kind === "speech" ? { transcript: story[locale].text } : { text: story[locale].text }),
             isPartOf: { "@id": url + "#webpage" },
-            creator: { "@type": "Person", name: "@" + story.author, url: "https://www.instagram.com/" + story.author + "/" },
+            ...(story.author && { creator: { "@type": "Person", name: "@" + story.author, url: "https://www.instagram.com/" + story.author + "/" } }),
             publisher: { "@id": organizationId },
           },
         };
