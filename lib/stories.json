@@ -1,23 +1,5 @@
 [
   {
-    "id": "02",
-    "utc": "2025-08-13T15:10:37Z",
-    "author": "proyectobhappy",
-    "duration": 16.229,
-    "language": "en",
-    "kind": "speech",
-    "tr": {
-      "title": "Dersten önce öğretmenlerle tanışmak",
-      "summary": "Bir İspanyolca kursu seçerken öğretmeni önceden tanımak mümkün mü? @proyectobhappy, EstoyOnline öğretmenlerinin kendilerini tanıttıkları kısa videolara dikkat çekiyor. Öğretmenlerin deneyimi kadar dersleri ilgi çekici hâle getirmelerini de önemsiyor. Ona göre okulu farklı kılan özellik, öğrencilerin ihtiyaçlarına gösterilen özen.",
-      "text": "EstoyOnline’daki öğretmenlerin hepsi çok deneyimli. Aynı zamanda eğlenceliler ve ilgiyi canlı tutuyorlar. Onlarla okulun internet sitesindeki kısa videolar aracılığıyla tanışabilirsiniz. Bu okulu farklı kılan, öğrencilere karşı ne kadar düşünceli oldukları."
-    },
-    "en": {
-      "title": "Meeting teachers before class",
-      "summary": "How can you get a feel for a Spanish teacher before joining a class? @proyectobhappy points to the short introductions on the school website. She describes the teachers’ experience, what makes them engaging and why their attention to individual students stands out to her.",
-      "text": "All of the teachers at EstoyOnline are not only super experienced, they’re also fun and engaging. You can actually meet them through short videos in their website. What really makes this school different is how thoughtful they are with their students."
-    }
-  },
-  {
     "id": "03",
     "utc": "2025-08-13T15:10:49Z",
     "author": "proyectobhappy",
@@ -36,21 +18,22 @@
     }
   },
   {
-    "id": "04",
-    "utc": "2025-08-13T15:11:10Z",
-    "author": "proyectobhappy",
-    "duration": 15.533,
-    "language": "en",
+    "id": "26",
+    "utc": "2026-12-09T11:02:44Z",
+    "duration": 27.793,
+    "author": "chefdevan",
+    "language": "es",
     "kind": "speech",
+    "archive": false,
     "tr": {
-      "title": "İlk günden itibaren destek",
-      "summary": "Serinin son bölümünde @proyectobhappy, İspanyolca öğrenmek isteyenlere ve yakınları için kurs araştıranlara sesleniyor. Okulun internet adresini paylaşıyor ve ilk günden itibaren ekipten alınabilecek desteği anlatıyor. Ona göre bu destek, dil öğrenme sürecini hem keyifli hem de verimli kılıyor.",
-      "text": "İspanyolca öğrenmek istiyorsanız veya öğrenmesi gereken birini tanıyorsanız bu bağlantıdan EstoyOnline.es’e göz atın. Ekibi ilk günden itibaren size destek olacak ve öğrenme sürecinizi hem keyifli hem de verimli kılacak."
+      "title": "Devan kendini İspanyolca tanıtıyor",
+      "summary": "Devan, İspanyolca kendini tanıtırken adını, nereli olduğunu, mesleğini ve yaşını söyleme pratiği yapıyor.",
+      "text": "Merhaba, günaydın. Benim adım… “Me llamo” mu, “me llama” mı? “Me llamo.” Benim adım Devan. Kanada’dan, Ontario’danım. Kanadalıyım. Aşçıyım ve 42 yaşındayım."
     },
     "en": {
-      "title": "Support from day one",
-      "summary": "In the final story, @proyectobhappy speaks to people considering Spanish classes for themselves or someone they know. She shares the school’s website and explains why she believes support from the team, starting on the first day, can make learning Spanish enjoyable and productive.",
-      "text": "So, if you’ve been wanting to learn Spanish or you know of someone who needs to, check EstoyOnline dot es on this link. Their team will support you from day one and make your journey not only enjoyable, but effective."
+      "title": "Devan introduces himself in Spanish",
+      "summary": "Devan practises a short Spanish introduction, giving his name, where he comes from, his job and his age.",
+      "text": "Hello, good morning. My name is… Is it “me llamo” or “me llama”? “Me llamo.” My name is Devan. I’m from Canada. I’m from Ontario. I’m Canadian. I’m a chef and I’m 42 years old."
     }
   },
   {
@@ -73,44 +56,6 @@
     }
   },
   {
-    "id": "07",
-    "utc": "2026-10-15T05:06:45Z",
-    "duration": 44.86,
-    "author": "bonnierakhit",
-    "language": "en",
-    "kind": "speech",
-    "archive": true,
-    "tr": {
-      "title": "Bonnie’nin grup dersi deneyimi",
-      "summary": "Reklam işaretli hikâyede Bonnie, kendi dönemindeki ücreti makul bulduğunu söylüyor ve o tarihteki ücretsiz dersin bağlantısını paylaşıyor.",
-      "text": "Açıkçası ücret oldukça makul. 240 avro, yani 200 sterlin. İndirim kodumu kullanırsanız yüzde 10 indirimle 180 sterline geliyor. Bu daha da iyi. Düzenli çalışmanızı sağlıyor. İspanyolca öğreniyor, grupla ve öğretmenle konuşuyorsunuz. Çok daha iyi. O kadar iyi vakit geçirdim ki hâlâ çok heyecanlıyım. Gerçekten keyif aldım. Yeni bir beceri edinmek çok güzel. Aşağıya küçük bir bağlantı bırakacağım. Tıklayıp sayfalarını görebilirsiniz. Aslında her şeyi WhatsApp üzerinden yapıyorlar. Muhtemelen WhatsApp bağlantısını da eklerim. Böylece katılıp size uygun olup olmadığını görebilirsiniz. Umarım derste görüşürüz!"
-    },
-    "en": {
-      "title": "Bonnie on learning with a group",
-      "summary": "In a story marked as an ad, Bonnie describes the fee at the time as reasonable and shares a link to a free class.",
-      "text": "It’s pretty reasonable, to be honest. It’s 240 euros or 200 pounds. And if you use my discount code, you’ll get 10% off, so it’s 180 pounds, which is even better. And it keeps you accountable. You’re learning Spanish, you’re speaking to the group, you’re speaking to the teacher. It’s so much better. And I’m quite hyper and really excited because I had such a good time. I actually really enjoyed it and it’s so nice to learn a new skill. So I’ll put a little link below. You can click on that to see their page. And also, actually, they do everything on WhatsApp, so I’ll probably put a little link to the WhatsApp as well, so you can join that and see if it’s for you. And yeah, hopefully see you in class!"
-    }
-  },
-  {
-    "id": "08",
-    "utc": "2026-10-15T05:07:01Z",
-    "duration": 20.317,
-    "author": "bonnierakhit",
-    "language": "en",
-    "kind": "caption",
-    "archive": true,
-    "tr": {
-      "title": "Deneme dersinden sonra",
-      "summary": "Bonnie, katıldığı deneme dersinden keyif aldığını anlatıyor. Videodaki kayıt duyurusu Ekim 2026 dönemine ait.",
-      "text": "Aslında indirim kodu yok. Derse kaydolurken adımı, Bonnie’yi, söylemeniz yeterli. Bu cuma ilk deneme dersi ücretsiz. Bir deneyebilirsiniz! Ben denedim ve çok sevdim."
-    },
-    "en": {
-      "title": "After the trial lesson",
-      "summary": "Bonnie says she enjoyed her trial lesson. The announcement in this clip was for October 2026.",
-      "text": "There isn’t an actual discount code, just mention my name “Bonnie” when you sign up for the class. The first trial taster class this Friday is free! You may as well give a go! I did and I loved it."
-    }
-  },
-  {
     "id": "09",
     "utc": "2026-10-15T11:07:48Z",
     "duration": 10.154,
@@ -127,82 +72,6 @@
       "title": "A first class with Meli",
       "summary": "The creator looks back on her first lesson and singles out Meli’s humour and creativity.",
       "text": "I loved the first class, teacher Meli is so artistic and funny."
-    }
-  },
-  {
-    "id": "10",
-    "utc": "2026-10-15T11:08:42Z",
-    "duration": 10.111,
-    "author": "safiyaetoo",
-    "language": "en",
-    "kind": "caption",
-    "archive": false,
-    "tr": {
-      "title": "İkinci derse doğru",
-      "summary": "İlk izlenimlerini paylaştıktan sonra ikinci dersinin ertesi gün olacağını söylüyor.",
-      "text": "Yarın ikinci dersimiz olacak."
-    },
-    "en": {
-      "title": "On to lesson two",
-      "summary": "After her first impressions, she shares that her next lesson is the following day.",
-      "text": "Tomorrow will be the second lesson."
-    }
-  },
-  {
-    "id": "11",
-    "utc": "2026-10-15T11:09:45Z",
-    "duration": 10.154,
-    "author": "safiyaetoo",
-    "language": "en",
-    "kind": "caption",
-    "archive": true,
-    "tr": {
-      "title": "Deneme dersi daveti",
-      "summary": "O dönemki ücretsiz İspanyolca dersi için bağlantı paylaşıyor.",
-      "text": "Teşekkürler! Sizin için ücretsiz İspanyolca dersinin bağlantısı."
-    },
-    "en": {
-      "title": "An invitation to try a class",
-      "summary": "She shares the link for a free Spanish lesson offered at the time.",
-      "text": "Gracias! Link for you — free Spanish class."
-    }
-  },
-  {
-    "id": "12",
-    "utc": "2026-10-25T20:44:29Z",
-    "duration": 10.111,
-    "author": "safiyaetoo",
-    "language": "en",
-    "kind": "caption",
-    "archive": false,
-    "tr": {
-      "title": "Konuşma pratiği için grup arayışı",
-      "summary": "Bir takipçisinin konuşma pratiği sorusuna, yeni grubun oluşmasını beklediğini ve WhatsApp üzerinden bilgi alınabildiğini söyleyerek yanıt veriyor.",
-      "text": "“İspanyolca konuşabileceğin birini mi arıyorsun? Ben de üniversite için İspanyolca öğrenmeye başlıyorum.” Evet, @estoyonline.es grubunun dolmasını bekliyorum. Sonra onlarla derslere başlayacağım. Siz de katılabilirsiniz. Instagram’dan mesaj gönderin ya da WhatsApp’tan yazın."
-    },
-    "en": {
-      "title": "Looking for a conversation group",
-      "summary": "Answering a question about speaking practice, she describes waiting for a group to form and contacting the school by WhatsApp.",
-      "text": "“Are you looking for someone to speak Spanish with? I’m also starting to learn Spanish for uni.” Yes, I’m waiting till the group in @estoyonline.es will be filled and I’ll start my lessons with them. You can also join, just DM them or text in WhatsApp."
-    }
-  },
-  {
-    "id": "13",
-    "utc": "2026-10-28T17:42:15Z",
-    "duration": 13.002,
-    "author": "",
-    "language": "es",
-    "kind": "speech",
-    "archive": false,
-    "tr": {
-      "title": "Sıfırdan B1.2’ye",
-      "summary": "Reklam olarak etiketlenen hikâyede bir öğrenci, iki ila üç yıldır derslere devam ettiğini ve artık daha rahat konuşabildiğini söylüyor.",
-      "text": "“İspanyolca dersimi nereden aldığımı soranlar olmuş. EstoyOnline’dan öğreniyorum. Sıfırdan başladım, şu an B1.2’deyim. Yaklaşık iki üç senedir devam ediyorum ve artık bayağı konuşabiliyoruz.” Derste öğretmen şöyle anlatıyor. “Size herhangi bir kartla göstereceğim, tamam mı? Mesela ben yedi sayısını seviyorum. Şimdi siz bir sayı söyleyin, olur mu?”"
-    },
-    "en": {
-      "title": "From beginner to B1.2",
-      "summary": "In a story marked as an ad, a learner reports studying for two to three years and feeling more comfortable speaking.",
-      "text": "“People have asked where I take Spanish classes. I’m learning with EstoyOnline. I started from scratch and I’m at B1.2 now. I’ve been going for about two or three years and we can speak quite a bit now.” The teacher explains the activity. “I’ll show you with a card, any card, okay? I like the number seven, for example. Now you choose a number, okay?”"
     }
   },
   {
@@ -244,44 +113,6 @@
     }
   },
   {
-    "id": "16",
-    "utc": "2026-11-10T13:46:51Z",
-    "duration": 10.111,
-    "author": "ryanjosephsmithsalsa",
-    "language": "en",
-    "kind": "caption",
-    "archive": true,
-    "tr": {
-      "title": "İspanyolca dans dersi verme hedefi",
-      "summary": "İçerik üreticisi A1.1 kursuna başlarken kendi hedefini paylaşıyor. Videodaki süre kişisel beklentisini anlatıyor.",
-      "text": "EstoyOnline’ın dört aydan kısa sürede İspanyolca olarak akıcı bir şekilde dans dersi vermeme yardımcı olacağını düşünüyorum."
-    },
-    "en": {
-      "title": "A goal of teaching dance in Spanish",
-      "summary": "A creator starting A1.1 shares the ambition to teach dance in Spanish. The timeline is a personal goal.",
-      "text": "@estoyonline.es is going to help me teach dance fluently in Spanish in less than 4 months."
-    }
-  },
-  {
-    "id": "17",
-    "utc": "2026-11-16T20:21:05Z",
-    "duration": 16.392,
-    "author": "",
-    "language": "es",
-    "kind": "speech",
-    "archive": false,
-    "tr": {
-      "title": "Manzaralı balkon nasıl denir?",
-      "summary": "EstoyOnline ile İspanyolca çalışmaya devam ettiğini bir ders kesitiyle paylaşıyor.",
-      "text": "“Evet, evet. Fransızcada da böyle bir kelime var.” “Fransızcadan gelen kelimeler kullanıyoruz. Balcón.” “Balcón con vistas, manzaralı balkon.” “Çok güzel.” “Escalares?” “Escaleras, merdivenler!” “Evet.” “Güzel.”"
-    },
-    "en": {
-      "title": "How do you say “a balcony with a view”?",
-      "summary": "A short clip from class shows the creator keeping up his Spanish practice with EstoyOnline.",
-      "text": "“Yes, yes. That’s a word in French too.” “We use words from French. Balcón.” “Balcón con vistas, a balcony with a view.” “Very good.” “Escalares?” “Escaleras, stairs!” “Yes.” “Good.”"
-    }
-  },
-  {
     "id": "18",
     "utc": "2026-11-23T10:29:04Z",
     "duration": 17.693,
@@ -320,25 +151,6 @@
     }
   },
   {
-    "id": "20",
-    "utc": "2026-11-24T10:04:25Z",
-    "duration": 20.117,
-    "author": "busehascann",
-    "language": "tr",
-    "kind": "caption",
-    "archive": false,
-    "tr": {
-      "title": "Sabah altıda çalışma rutini",
-      "summary": "Reklam etiketli paylaşımda sabah erken saatlerde İspanyolca çalıştığı masayı ve ders notlarını gösteriyor.",
-      "text": "Günaydın. Sabah altıdan beri şu köşede İspanyolca çalışıyorum. Sebebini biliyorsun… Şimdi bugünün dileğini tut ve emojiye bas, akşam da bana haber ver."
-    },
-    "en": {
-      "title": "A six o’clock study routine",
-      "summary": "In a story marked as an ad, the creator shows her desk and notes during an early morning study session.",
-      "text": "Good morning. I’ve been studying Spanish in this corner since six this morning. You know why… Now make your wish for today and tap the emoji. Let me know this evening."
-    }
-  },
-  {
     "id": "21",
     "utc": "2026-11-25T17:38:45Z",
     "duration": 20.159,
@@ -358,25 +170,6 @@
     }
   },
   {
-    "id": "22",
-    "utc": "2026-11-29T19:20:20Z",
-    "duration": 18.738,
-    "author": "",
-    "language": "es",
-    "kind": "speech",
-    "archive": false,
-    "tr": {
-      "title": "Dördüncü hafta şehirleri anlatıyoruz",
-      "summary": "Dördüncü haftada takipçilerine akıcı İspanyolca konuşma hedefine ulaşıp ulaşamayacağını soruyor.",
-      "text": "“Gökdelenler ve yüksek binalar. Bunları çok seviyorum.” “Tam şehir mi?” “Evet, şehir merkezi. Şanghay gibi.” “Şanghay.” “Evet. Arkadaşımın evi benimkinden daha samimi.” Videodaki anket sorusu “Akıcı konuşabilecek miyim?”"
-    },
-    "en": {
-      "title": "Week four — talking about cities",
-      "summary": "In week four, the creator asks his followers whether they think he will reach his fluency goal.",
-      "text": "“Skyscrapers and tall buildings. I really like that.” “Right in the city?” “Yes, the city centre. Like Shanghai.” “Shanghai.” “Yes. My friend’s house is cosier than mine.” The poll asks, “Will I become fluent?”"
-    }
-  },
-  {
     "id": "23",
     "utc": "2026-12-07T22:32:18Z",
     "duration": 17.855,
@@ -393,44 +186,6 @@
       "title": "Spanish in week five",
       "summary": "The creator jokes about the mental effort of learning Spanish while sharing a moment from week five.",
       "text": "“I don’t know how to say it in Spanish. Lordo de los Ringos!” “We changed the plane ticket. Now we have more time to prepare for the trip. That’s the preterite tense. Besides, he didn’t make all his films in Spanish.”"
-    }
-  },
-  {
-    "id": "25",
-    "utc": "2026-12-07T23:58:26Z",
-    "duration": 15.162,
-    "author": "",
-    "language": "es",
-    "kind": "caption",
-    "archive": false,
-    "tr": {
-      "title": "Málaga’da ışık gösterisi",
-      "summary": "Málaga Katedrali’nin cephesindeki Noel ışık gösterisine İspanyolca, İngilizce ve Türkçe kısa açıklamalar eşlik ediyor.",
-      "text": "Málaga Katedrali’nin cephesine ve güney kulesine yansıtılan Noel ışık gösterisi, şehirdeki en büyülü yılbaşı etkinliklerinden biri."
-    },
-    "en": {
-      "title": "A light show in Málaga",
-      "summary": "A Christmas light projection on Málaga Cathedral is accompanied by captions in Spanish, English and Turkish.",
-      "text": "The Christmas video mapping show on Málaga Cathedral’s façade and south tower is one of the city’s most magical holiday plans."
-    }
-  },
-  {
-    "id": "26",
-    "utc": "2026-12-09T11:02:44Z",
-    "duration": 27.793,
-    "author": "chefdevan",
-    "language": "es",
-    "kind": "speech",
-    "archive": false,
-    "tr": {
-      "title": "Devan kendini İspanyolca tanıtıyor",
-      "summary": "Devan, İspanyolca kendini tanıtırken adını, nereli olduğunu, mesleğini ve yaşını söyleme pratiği yapıyor.",
-      "text": "Merhaba, günaydın. Benim adım… “Me llamo” mu, “me llama” mı? “Me llamo.” Benim adım Devan. Kanada’dan, Ontario’danım. Kanadalıyım. Aşçıyım ve 42 yaşındayım."
-    },
-    "en": {
-      "title": "Devan introduces himself in Spanish",
-      "summary": "Devan practises a short Spanish introduction, giving his name, where he comes from, his job and his age.",
-      "text": "Hello, good morning. My name is… Is it “me llamo” or “me llama”? “Me llamo.” My name is Devan. I’m from Canada. I’m from Ontario. I’m Canadian. I’m a chef and I’m 42 years old."
     }
   },
   {
