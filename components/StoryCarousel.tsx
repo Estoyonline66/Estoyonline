@@ -85,7 +85,6 @@ export function StoryAlbum({ startIndex = 0, close }: { startIndex?: number; clo
                   <div className={styles.copy}>
                     {story.author && <a href={"https://www.instagram.com/" + story.author + "/"} rel="sponsored noopener noreferrer" target="_blank">@{story.author}</a>}
                     <h2>{title}</h2>
-                    {story.archive && <small className="block mb-3 text-neutral-600">{tr ? "Bu paylaşım eski bir döneme aittir. Güncel bilgileri kontrol edin." : "This is an earlier post. Please check the current details."} <a href={`/${locale}/courses`}>{tr ? "Ders programı" : "Schedule"}</a> · <a href={`/${locale}/price`}>{tr ? "Ücretler" : "Fees"}</a></small>}
                     <p>{story[locale].text}</p>
                   </div>
                 </article>
