@@ -104,7 +104,7 @@ export default function StoryCarousel() {
   const locale = tr ? "tr" : "en";
   const [viewport, api] = useEmblaCarousel({ loop: true, dragFree: true }, [
     AutoScroll({
-      speed: 0.8, startDelay: 0, stopOnMouseEnter: true, stopOnInteraction: false,
+      speed: 0.8, startDelay: 0, stopOnMouseEnter: false, stopOnInteraction: false,
       breakpoints: { "(prefers-reduced-motion: reduce)": { active: false } },
     }),
   ]);
@@ -121,7 +121,7 @@ export default function StoryCarousel() {
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
-      if (!api?.rootNode().matches(":hover, :has(:focus-visible)")) scroll?.play();
+      if (!api?.rootNode().matches(":has(:focus-visible)")) scroll?.play();
     };
   }, [open, api]);
   return (

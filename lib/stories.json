@@ -113,25 +113,6 @@
     }
   },
   {
-    "id": "18",
-    "utc": "2026-11-23T10:29:04Z",
-    "duration": 17.693,
-    "author": "",
-    "language": "es",
-    "kind": "speech",
-    "archive": false,
-    "tr": {
-      "title": "Üçüncü hafta evleri karşılaştırıyoruz",
-      "summary": "İspanyolcasını geliştirmek için katıldığı çevrim içi derslerin üçüncü haftasından bir kesit paylaşıyor.",
-      "text": "“Şehir merkezinde yaşamak kadar pahalı değil, diyebilir miyiz?” “Evet, bu seçenek doğru.” “Mutfağı seçiyorum çünkü çok temiz görünüyor ve buzdolabında bir sürü magnet var. Kendimi orada görebiliyorum.”"
-    },
-    "en": {
-      "title": "Week three — comparing homes",
-      "summary": "The creator shares a moment from the third week of his online Spanish classes.",
-      "text": "“Can we say it’s not as expensive as living in the city centre?” “Yes, that option is correct.” “The kitchen, because it looks very clean and because the fridge has lots of magnets. I can relate to that.”"
-    }
-  },
-  {
     "id": "19",
     "utc": "2026-11-23T20:57:56Z",
     "duration": 36.64,

@@ -37,7 +37,7 @@ export default function TestimonialCarousel() {
   const [viewport] = useEmblaCarousel({ loop: true, align: "start", dragFree: true }, [
     AutoScroll({
       speed: (320 + 16) * items.length / (50 * 60),
-      startDelay: 0, stopOnMouseEnter: true, stopOnInteraction: false,
+      startDelay: 0, stopOnMouseEnter: false, stopOnInteraction: false,
       breakpoints: {
         "(max-width: 497px)": { speed: (274 + 16) * items.length / (50 * 60) },
         "(prefers-reduced-motion: reduce)": { active: false },
