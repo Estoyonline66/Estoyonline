@@ -10,6 +10,7 @@ import HomeHero from "@/components/sections/Home/Hero";
 import JourneyCTA from "@/components/sections/Home/JourneyCTA";
 import LearnSpanish from "@/components/sections/Home/LearnSpanish";
 import RatindAndAchievements from "@/components/sections/Home/RatindAndAchievements";
+import StoryCarousel from "@/components/StoryCarousel";
 import TestimonialCarousel from "@/components/sections/Home/TestimonialCarousel";
 
 export default function Home() {
@@ -39,6 +40,7 @@ export default function Home() {
       <AboutFounder />
       <JourneyCTA />
       <TestimonialCarousel />
+      <StoryCarousel />
       <RatindAndAchievements />
       <Footer />
     </>

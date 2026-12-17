@@ -100,6 +100,16 @@ for (const locale of ["en", "tr"]) {
       }
     }
     if (route === "/contact") { includes(data.contact.contactDescription); includes(data.contact.officeAddressDescription); }
+    if (!route) {
+      const clips = JSON.parse(readFileSync(new URL("../lib/stories.json", import.meta.url), "utf8"));
+      for (const clip of clips) {
+        assert.ok(page.anchors.includes("/" + locale + "/stories#story-" + clip.id));
+        includes(clip[locale].title);
+      }
+    }
+    if (route === "/videos") {
+      assert.doesNotMatch(page.text, /İspanyolca öğrenenlerin hikâyelerini izle|Watch Spanish learning stories/);
+    }
     if (route === "/stories") {
       const clips = JSON.parse(readFileSync(new URL("../lib/stories.json", import.meta.url), "utf8"));
       const list = graph.find(item => item.mainEntity).mainEntity.itemListElement;
