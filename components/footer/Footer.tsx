@@ -41,6 +41,7 @@ export default function Footer() {
             }
           </nav>
           <div className="flex flex-wrap justify-center gap-5 px-4 text-center underline underline-offset-4">
+            <TranslatedLink href="/stories">{language === "tr" ? "Video hikâyeleri" : "Creator stories"}</TranslatedLink>
             <TranslatedLink href="/freecourse">{language === "tr" ? "Ücretsiz İspanyolca mini kursu" : "Free Spanish mini course"}</TranslatedLink>
             {language === "en" && <TranslatedLink href="/free-lesson">Free Spanish trial lesson</TranslatedLink>}
           </div>

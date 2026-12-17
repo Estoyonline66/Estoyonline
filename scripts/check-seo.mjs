@@ -6,7 +6,7 @@ import { parse } from "parse5";
 // It deliberately never executes page JavaScript, like a text-only crawler.
 const base = (process.argv[2] || "http://localhost:3100").replace(/\/$/, "");
 const origin = "https://estoyonline.es";
-const routes = ["", "/courses", "/teachers", "/videos", "/price", "/contact", "/freecourse"];
+const routes = ["", "/courses", "/teachers", "/videos", "/price", "/contact", "/freecourse", "/stories"];
 const normalize = (value) => value.replace(/\s+/g, " ").trim();
 
 function inspect(html) {
@@ -47,7 +47,8 @@ for (const locale of ["en", "tr"]) {
     const response = await request(path, { "User-Agent": "OAI-SearchBot/1.0" });
     assert.equal(response.status, 200, `${path}: HTTP status`);
     assert.equal(response.headers.get("content-language"), locale, `${path}: Content-Language`);
-    const page = inspect(await response.text());
+    const html = await response.text();
+    const page = inspect(html);
     assert.equal(page.lang, locale, `${path}: HTML language`);
     assert.equal(page.title.length, 1, `${path}: exactly one title`);
     assert.equal(page.headings.length, 1, `${path}: exactly one H1`);
@@ -99,6 +100,31 @@ for (const locale of ["en", "tr"]) {
       }
     }
     if (route === "/contact") { includes(data.contact.contactDescription); includes(data.contact.officeAddressDescription); }
+    if (route === "/stories") {
+      const clips = JSON.parse(readFileSync(new URL("../lib/stories.json", import.meta.url), "utf8"));
+      const list = graph.find(item => item.mainEntity).mainEntity.itemListElement;
+      assert.equal(list.length, clips.length);
+      assert.equal((html.match(/<video\b/g) || []).length, clips.length);
+      for (const [i, clip] of clips.entries()) {
+        includes(clip.original);
+        includes(clip[locale].summary);
+        if (locale === "tr") includes(clip.translation);
+        const video = list[i].item;
+        assert.equal(video["@type"], "VideoObject");
+        assert.equal(video.transcript, clip.original);
+        for (const [attr, url] of [["src", video.contentUrl], ["poster", video.thumbnailUrl]]) {
+          const asset = new URL(url);
+          assert.equal(asset.origin, origin);
+          assert.ok(html.includes(attr + '="' + asset.pathname + '"'));
+          if (locale === "en") {
+            const media = await request(asset.pathname, { Range: "bytes=0-2047" });
+            assert.ok([200, 206].includes(media.status), asset.pathname);
+            assert.match(media.headers.get("content-type"), attr === "src" ? /video\/mp4/ : /image\/jpeg/);
+            assert.ok((await media.arrayBuffer()).byteLength > 0);
+          }
+        }
+      }
+    }
     if (route === "/freecourse") includes(locale === "tr" ? "Ücretsiz İspanyolca mini kursu" : "Free Spanish mini course");
     console.log(`PASS ${path}: language, metadata, links, JSON-LD and HTML content`);
   }
@@ -107,12 +133,12 @@ for (const locale of ["en", "tr"]) {
 const sitemapResponse = await request("/sitemap.xml");
 assert.equal(sitemapResponse.status, 200);
 const sitemap = await sitemapResponse.text();
-assert.equal((sitemap.match(/<loc>/g) || []).length, 15);
+assert.equal((sitemap.match(/<loc>/g) || []).length, routes.length * 2 + 1);
 assert.ok(sitemap.includes("<loc>" + origin + "/en/free-lesson</loc>"));
 for (const locale of ["en", "tr"]) for (const route of routes) assert.ok(sitemap.includes(`<loc>${origin}/${locale}${route}</loc>`));
 assert.doesNotMatch(sitemap, /payment|_res|studio|Organizarcourses|lastmod/);
-assert.equal((sitemap.match(/hreflang="tr"/g) || []).length, 14);
-console.log("PASS bilingual sitemap: 14 bilingual URLs plus English trial");
+assert.equal((sitemap.match(/hreflang="tr"/g) || []).length, routes.length * 2);
+console.log("PASS bilingual sitemap: 16 bilingual URLs plus English trial");
 
 const robotsResponse = await request("/robots.txt");
 assert.equal(robotsResponse.status, 200);

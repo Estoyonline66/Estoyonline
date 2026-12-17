@@ -1,10 +1,11 @@
+import stories from "./stories.json";
 import type { PriceProps, CourseData } from "./display-prices";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { dictionaries, isLocale, type Locale, type LocalePageProps } from "@/lib/i18n";
 
 export const siteUrl = "https://estoyonline.es";
-export const publicRoutes = ["/", "/courses", "/teachers", "/videos", "/price", "/contact", "/freecourse"] as const;
+export const publicRoutes = ["/", "/courses", "/teachers", "/videos", "/price", "/contact", "/freecourse", "/stories"] as const;
 export type PublicRoute = (typeof publicRoutes)[number];
 
 export function pageUrl(locale: Locale, route: PublicRoute) {
@@ -24,6 +25,7 @@ export function pageDescription(locale: Locale, route: PublicRoute) {
     "/teachers": ["Ana Dili İspanyolca Olan Öğretmenlerimiz", "İspanya ve Latin Amerika’da yaşayan İspanyolca öğretmenlerimizi tanıyın. Öğretmenlerin deneyimlerini ve ders yaklaşımlarını keşfedin."],
     "/price": ["Online İspanyolca Kursu ve Özel Ders Fiyatları", "Türkiye’de ve yurt dışında yaşayanlar için İspanyolca grup kurslarının toplam ücretlerini, ders sürelerini ve özel ders fiyatlarını karşılaştırın."],
     "/contact": ["İspanyolca Kursu İçin İletişim ve Kayıt", "Seviyenize uygun İspanyolca grubunu, kayıt koşullarını ve ders saatlerini öğrenmek için EstoyOnline ekibine WhatsApp üzerinden ulaşın."],
+    "/stories": ["İspanyolca Öğrenirken | Video Hikâyeleri", "İçerik üreticilerinin gözünden EstoyOnline ile İspanyolca öğrenmeyi keşfedin. Kısa videoları izleyin, İngilizce konuşma metinlerini ve Türkçe çevirilerini okuyun."],
     "/videos": ["Online İspanyolca Derslerinden Videolar", "İspanyolca derslerimizden videolar izleyin. Öğretmenlerimizin sınıfta kullandığı etkinlikleri ve öğrencilerin konuşma pratiğini yakından görün."],
     "/freecourse": ["Ücretsiz Online İspanyolca Mini Kursu", "Yeni başlayanlar için dört derslik ücretsiz İspanyolca mini kursunu tanıyın. Zoom derslerinin tarihlerini ve kayıt durumunu WhatsApp üzerinden sorun."],
   } : {
@@ -32,6 +34,7 @@ export function pageDescription(locale: Locale, route: PublicRoute) {
     "/teachers": ["Meet Our Native Spanish Teachers", "Meet the teachers from Spain and Latin America who lead our live online Spanish lessons. Read about their backgrounds and teaching styles."],
     "/price": ["Online Spanish Course Fees and Private Lesson Prices", "Compare fees and class hours for online Spanish group courses and private lessons. Check course lengths and payment terms before you enrol."],
     "/contact": ["Contact Our Spanish School and Enrol Online", "Contact EstoyOnline.es on WhatsApp to ask about Spanish course levels, class times and enrolment. Find our school address near Barcelona."],
+    "/stories": ["Learning Spanish | Creator Stories", "Watch short videos about learning Spanish with EstoyOnline. Read the English transcripts and explore class routines, teacher introductions and learner support."],
     "/videos": ["Online Spanish Class Videos", "Watch our Spanish teachers and students in action. See how live lessons combine conversation practice with classroom activities."],
     "/freecourse": ["Free Online Spanish Mini Course for Beginners", "Explore a free four-class Spanish course for beginners. Ask the school on WhatsApp about dates, availability, Zoom access and class materials."],
   };
@@ -98,6 +101,26 @@ export function pageStructuredData(locale: Locale, route: PublicRoute, prices?: 
         { "@type": "ListItem", position: 2, name: title.split(" | ")[0], item: url },
       ],
     });
+  }
+  if (route === "/stories") {
+    graph[2].mainEntity = {
+      "@type": "ItemList",
+      itemListElement: stories.map((story, index) => {
+        const media = siteUrl + "/stories/" + story.id;
+        return {
+          "@type": "ListItem", position: index + 1,
+          item: {
+            "@type": "VideoObject", "@id": url + "#story-" + story.id,
+            name: story[locale].title, description: story[locale].summary,
+            thumbnailUrl: media + ".jpg", contentUrl: media + ".mp4",
+            uploadDate: story.utc, duration: "PT" + story.duration + "S",
+            inLanguage: "en", transcript: story.original,
+            creator: { "@type": "Person", name: "@" + story.author, url: "https://www.instagram.com/" + story.author + "/" },
+            publisher: { "@id": organizationId },
+          },
+        };
+      }),
+    };
   }
   if (route === "/price" && prices) {
     // Only group course totals. Private lessons show per-person unit rates.
