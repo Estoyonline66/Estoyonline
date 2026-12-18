@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireCoursesAdmin } from "@/lib/courses-admin-auth";
 import os from "os";
 import path from "path";
 import { Client } from "basic-ftp";
@@ -372,7 +373,9 @@ export async function POST(req: NextRequest) {
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const denied = await requireCoursesAdmin(request);
+  if (denied) return denied;
   try {
     if (!hasFtpConfig()) {
       console.error(`${LOG_PREFIX} GET missing FTP config`);

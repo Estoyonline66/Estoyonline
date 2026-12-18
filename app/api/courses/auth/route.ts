@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
-import { isCoursesAdmin } from "@/lib/courses-admin-auth";
+import { requireCoursesAdmin } from "@/lib/courses-admin-auth";
 
 export async function POST(request: Request) {
-  return NextResponse.json({ ok: isCoursesAdmin(request) }, {
-    status: isCoursesAdmin(request) ? 200 : 401,
+  const denied = await requireCoursesAdmin(request);
+  if (denied) return denied;
+  return NextResponse.json({ ok: true }, {
     headers: { "Cache-Control": "no-store" },
   });
 }

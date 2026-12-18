@@ -1,9 +1,12 @@
 import { put } from "@vercel/blob";
+import { requireCoursesAdmin } from "@/lib/courses-admin-auth";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  const denied = await requireCoursesAdmin(request);
+  if (denied) return denied;
   try {
     const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
     if (!blobToken) {
@@ -50,6 +53,7 @@ export async function POST(request: Request) {
           contentType: "application/json",
           access: "public",
           addRandomSuffix: false,
+          allowOverwrite: true,
         }
       );
     }
@@ -64,6 +68,7 @@ export async function POST(request: Request) {
           contentType: "application/json",
           access: "public",
           addRandomSuffix: false,
+          allowOverwrite: true,
         }
       );
     }

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Client } from "basic-ftp";
 import { Readable, Writable } from "node:stream";
-import { isCoursesAdmin } from "@/lib/courses-admin-auth";
+import { requireCoursesAdmin } from "@/lib/courses-admin-auth";
 import { visitorCountry } from "@/lib/visitor-country";
 import { isTrackingPath, lessonPaths, summarizeLessonEvents, type LessonEvent } from "@/lib/free-lesson-analytics";
 
@@ -58,9 +58,8 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
-  if (!isCoursesAdmin(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denied = await requireCoursesAdmin(request);
+  if (denied) return denied;
   const cursor = request.nextUrl.searchParams.get("cursor");
   if (cursor && !uuid.test(cursor)) {
     return NextResponse.json({ error: "Invalid cursor" }, { status: 400 });

@@ -65,6 +65,18 @@ const hoursEn = Array.from({ length: 48 }, (_, i) => {
   return `${displayHour}:${minute} ${suffix} Spain time`;
 });
 
+const easternHours = hoursEn.map(time =>
+  time.replace(" Spain time", "").toUpperCase() + " (US Eastern Time)"
+);
+
+function loginFailure(response: Response) {
+  if (response.status === 429) {
+    const minutes = Math.ceil(Number(response.headers.get("Retry-After") || 1800) / 60);
+    return `Demasiados intentos. Vuelve a intentarlo en ${minutes} min.`;
+  }
+  return response.status === 401 ? "Contraseña incorrecta" : "Servicio no disponible. Inténtalo más tarde.";
+}
+
 // 🔹 Turkish time options — only hours 09:00–22:00, half-hour intervals
 const hoursTr: string[] = [];
 for (let hour = 9; hour <= 22; hour++) {
@@ -167,6 +179,9 @@ export default function CourseManagement() {
           if (response.ok && !cancelled) {
             setPassword(savedPassword);
             setIsAuthenticated(true);
+          } else if (!cancelled) {
+            if (response.status === 401) localStorage.removeItem("coursesAdminPassword");
+            setLoginError(loginFailure(response));
           }
         }).catch(() => undefined);
     }
@@ -254,27 +269,25 @@ export default function CourseManagement() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    let authenticated = false;
     try {
       const response = await fetch("/api/courses/auth", { method: "POST", headers: { Authorization: `Bearer ${password}` } });
-      authenticated = response.ok;
+      if (!response.ok) {
+        setLoginError(loginFailure(response));
+        return;
+      }
     } catch {
       setLoginError("No se pudo conectar. Inténtalo de nuevo.");
       return;
     }
-    if (authenticated) {
-      setIsAuthenticated(true);
-      setLoginError("");
-      
-      if (rememberMe) {
-        localStorage.setItem("coursesAdminPassword", password);
-        localStorage.setItem("coursesRememberMe", "true");
-      } else {
-        localStorage.removeItem("coursesAdminPassword");
-        localStorage.removeItem("coursesRememberMe");
-      }
+    setIsAuthenticated(true);
+    setLoginError("");
+
+    if (rememberMe) {
+      localStorage.setItem("coursesAdminPassword", password);
+      localStorage.setItem("coursesRememberMe", "true");
     } else {
-      setLoginError("Contraseña incorrecta");
+      localStorage.removeItem("coursesAdminPassword");
+      localStorage.removeItem("coursesRememberMe");
     }
   };
 
@@ -294,7 +307,7 @@ export default function CourseManagement() {
     try {
       const res = await fetch("/api/courses/save", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${password}` },
         body: JSON.stringify({
           cardCoursesEn: enData,
           cardCoursesTr: trData,
@@ -414,7 +427,7 @@ export default function CourseManagement() {
     try {
       const res = await fetch("/api/courses/save", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${password}` },
         body: JSON.stringify({
           prices: prices,
         }),
@@ -467,7 +480,7 @@ export default function CourseManagement() {
     setGoogleTrafficError(null);
     try {
       console.info("[google-g1-admin] fetch start");
-      const res = await fetch("/api/google-g1");
+      const res = await fetch("/api/google-g1", { headers: { Authorization: `Bearer ${password}` } });
       const rawText = await res.text();
       console.info("[google-g1-admin] fetch response", {
         status: res.status,
@@ -681,7 +694,7 @@ export default function CourseManagement() {
             <th className="p-3 text-left w-14"></th>
             <th className={`p-3 text-left font-medium text-gray-600 ${isTr ? "w-[280px]" : "w-[250px]"}`}>Título</th>
             <th className={`p-3 text-left font-medium text-gray-600 ${isTr ? "w-[130px]" : "w-[100px]"}`}>{isTr ? "Día" : "Day"}</th>
-            <th className={`p-3 text-left font-medium text-gray-600 ${isTr ? "w-[200px]" : "w-[230px]"}`}>Hora</th>
+            <th className={`p-3 text-left font-medium text-gray-600 ${isTr ? "w-[200px]" : "w-[270px]"}`}>Hora</th>
             <th className="p-3 text-left font-medium text-gray-600 w-[230px]">Semana</th>
             <th className="p-3 text-left font-medium text-gray-600 w-[100px]">Mes</th>
             <th className="p-3 text-left font-medium text-gray-600 w-[200px]">Profesor</th>
@@ -690,6 +703,7 @@ export default function CourseManagement() {
         </thead>
         <tbody>
           {courses.map((c, i) => {
+            const eastern = c.time.endsWith("(US Eastern Time)");
             const normalizedWeekValue = isTr
               ? (() => {
                   if (c.time.includes("2,5 saat")) {
@@ -780,8 +794,27 @@ export default function CourseManagement() {
                     }}
                     className={selectClass}
                   >
-                    {(isTr ? hoursTr : hoursEn).map((h) => <option key={h}>{h}</option>)}
+                    {(isTr ? hoursTr : eastern ? easternHours : hoursEn).map(h => (
+                      <option key={h} value={h}>{h.replace(" Spain time", "").replace(" (US Eastern Time)", "")}</option>
+                    ))}
                   </select>
+                  {!isTr && (
+                    <select
+                      aria-label={`Time zone – ${c.title}`}
+                      className={`${selectClass} mt-1`}
+                      value={eastern ? "eastern" : "spain"}
+                      onChange={e => {
+                        const index = (eastern ? easternHours : hoursEn).indexOf(c.time);
+                        const options = e.target.value === "eastern" ? easternHours : hoursEn;
+                        const list = [...courses];
+                        list[i] = { ...c, time: options[index < 0 ? 18 : index] };
+                        setCourses(list);
+                      }}
+                    >
+                      <option value="spain">Spain time</option>
+                      <option value="eastern">US Eastern Time</option>
+                    </select>
+                  )}
                 </td>
                 <td className="px-2 py-2">
                   <select
